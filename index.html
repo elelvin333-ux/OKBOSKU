@@ -1,0 +1,3194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SI-BOSP PRO - Aplikasi Pelaporan LPJ Dana BOSP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    @page {
+      size: 215mm 330mm portrait;
+      margin: 12mm 14mm;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    .doc-sheet {
+      background: #ffffff;
+      color: #000000;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto 24px auto;
+      padding: 28px 34px;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+
+    .doc-georgia,
+    .doc-georgia table,
+    .doc-georgia td,
+    .doc-georgia th,
+    .doc-georgia p,
+    .doc-georgia h2 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 10.2pt !important;
+      line-height: 1.35 !important;
+    }
+
+    .doc-sheet table {
+      border-collapse: collapse;
+    }
+
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .doc-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-orange-50/60 text-slate-800 min-h-screen">
+
+  <!-- TOAST NOTIFIKASI -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-[90] hidden items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-xs font-bold transition no-print">
+    <span id="toast-icon"></span>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN DEPAN / LOGIN SEBELUM MASUK APLIKASI              -->
+  <!-- ========================================================= -->
+  <div id="login-screen" class="min-h-screen bg-gradient-to-br from-[#431407] via-[#7c2d12] to-amber-600 flex items-center justify-center p-4 no-print">
+    <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-orange-200/80 overflow-hidden">
+      <!-- Header Login -->
+      <div class="bg-gradient-to-r from-[#5c1d0c] via-orange-600 to-amber-500 p-7 text-center text-white">
+        <div id="login-logo-box" class="w-16 h-16 mx-auto rounded-2xl bg-white/20 backdrop-blur border border-white/30 flex items-center justify-center shadow-lg mb-3 text-2xl font-black">
+          B
+        </div>
+        <h1 class="text-xl font-black tracking-wide">SI-BOSP PRO</h1>
+        <p id="login-school-name" class="text-xs font-bold text-orange-50 mt-0.5 uppercase tracking-wider">UPT SMK NEGERI 4 SINJAI</p>
+        <p id="login-school-meta" class="text-[11px] text-orange-100 mt-1">Aplikasi Pelaporan LPJ Dana BOSP • TA 2026</p>
+      </div>
+
+      <!-- Form Password -->
+      <form onsubmit="handleLogin(event)" class="p-6 sm:p-7 space-y-5">
+        <div class="text-center">
+          <h2 class="text-base font-extrabold text-slate-900">Selamat Datang</h2>
+          <p class="text-xs text-slate-500 mt-1">Masukkan password akses untuk masuk ke halaman utama aplikasi LPJ Dana BOSP.</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="login-password" class="text-xs font-bold text-slate-700 block">Password Akses</label>
+          <div class="relative">
+            <input
+              id="login-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              oninput="clearLoginError()"
+              placeholder="Masukkan password..."
+              class="w-full border-2 border-orange-200 focus:border-orange-500 rounded-xl py-3 pl-4 pr-12 text-sm font-bold text-slate-900 bg-orange-50/30 focus:bg-white focus:outline-none transition"
+            />
+            <button
+              type="button"
+              id="toggle-pass-btn"
+              onclick="toggleLoginPassword()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg text-slate-500 hover:text-orange-700 text-xs font-bold transition"
+              title="Tampilkan / Sembunyikan Password"
+            >
+              👁️
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 rounded-xl p-3 text-xs font-bold items-center gap-2">
+          <span>⚠️</span>
+          <span id="login-error-text">Password salah! Silakan coba lagi.</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg shadow-orange-200 transition active:scale-[0.99]"
+        >
+          Masuk ke Aplikasi
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OVERLAY MOBILE SIDEBAR -->
+  <div id="mobile-overlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden no-print"></div>
+
+  <div id="app-shell" class="hidden min-h-screen flex-col lg:flex-row">
+    <!-- ========================================================= -->
+    <!-- SIDEBAR NAVIGASI KIRI (TEMA COKELAT-ORANYE GELAP)         -->
+    <!-- ========================================================= -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-64 bg-gradient-to-b from-[#431407] via-[#5c1d0c] to-[#3b1005] text-white flex flex-col shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 no-print">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-orange-900/70 flex items-center justify-between">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg text-[#431407] font-black text-lg flex-shrink-0">
+            B
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm font-extrabold tracking-wide leading-tight truncate">SI-BOSP PRO</h1>
+            <p id="sidebar-school-name" class="text-[11px] text-orange-200/90 font-medium truncate">UPT SMK NEGERI 4 SINJAI</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg bg-orange-900/70 hover:bg-orange-800 text-xs font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Menu Navigasi -->
+      <nav class="flex-1 p-3.5 space-y-1.5 overflow-y-auto">
+        <button type="button" data-menu="dashboard" onclick="switchTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="truncate">Dashboard Utama</span>
+        </button>
+
+        <button type="button" data-menu="generator" onclick="switchTab('generator')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          <span class="truncate">Generator Paket SPJ</span>
+        </button>
+
+        <button type="button" data-menu="anggaran" onclick="switchTab('anggaran')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+          <span class="truncate">Anggaran RKAS BOSP</span>
+        </button>
+
+        <button type="button" data-menu="laporan" onclick="switchTab('laporan')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span class="truncate">Laporan &amp; Rekapitulasi</span>
+        </button>
+
+        <button type="button" data-menu="master" onclick="switchTab('master')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+          <span class="truncate">Master Data Sekolah</span>
+        </button>
+
+        <button type="button" data-menu="backup" onclick="switchTab('backup')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span class="truncate flex-1">Backup &amp; Restore</span>
+          <svg class="w-3.5 h-3.5 text-amber-300 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+
+        <button type="button" data-menu="pengaturan" onclick="switchTab('pengaturan')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left">
+          <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="truncate">Pengaturan &amp; Sistem</span>
+        </button>
+      </nav>
+
+      <!-- Footer Sidebar -->
+      <div class="p-4 border-t border-orange-900/70 bg-black/20 text-[11px] space-y-1">
+        <div class="flex items-center justify-between text-orange-200">
+          <span>Penyimpanan:</span>
+          <span class="font-bold text-emerald-300">Otomatis (Lokal)</span>
+        </div>
+        <div id="sidebar-school-meta" class="text-[10px] text-orange-300/90 text-center pt-1.5 border-t border-orange-900/50">
+          TA 2026 • NPSN 40314189
+        </div>
+        <button type="button" onclick="handleLogout()" class="w-full mt-2 bg-orange-900/80 hover:bg-rose-600 text-orange-100 hover:text-white py-2 px-3 rounded-xl text-[11px] font-bold border border-orange-800/70 transition">
+          🔒 Keluar / Kunci Aplikasi
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- KONTEN UTAMA                                              -->
+    <!-- ========================================================= -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Header Atas -->
+      <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-orange-200/80 px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleMobileSidebar(true)" class="lg:hidden p-2 rounded-xl bg-orange-100 text-orange-900 hover:bg-orange-200 font-bold text-sm">
+            ☰
+          </button>
+          <div>
+            <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Dashboard Utama</h2>
+            <p id="header-school-subtitle" class="text-[11px] text-slate-500">UPT SMK NEGERI 4 SINJAI • Tahun Anggaran 2026</p>
+          </div>
+        </div>
+        <button type="button" onclick="openTrxModal()" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-orange-200 flex items-center gap-2 transition active:scale-95">
+          <span>+ Tambah Transaksi LPJ</span>
+        </button>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 space-y-6">
+        <!-- ===================================================== -->
+        <!-- 1. DASHBOARD UTAMA                                    -->
+        <!-- ===================================================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-5 shadow-lg">
+              <p class="text-xs font-bold text-blue-100">Total Pagu BOSP</p>
+              <p id="kpi-pagu" class="text-xl font-black mt-2">Rp 0</p>
+              <p class="text-[11px] text-blue-100/90 mt-1">Pagu Anggaran Tahunan</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white p-5 shadow-lg">
+              <p class="text-xs font-bold text-emerald-100">Total Realisasi</p>
+              <p id="kpi-realisasi" class="text-xl font-black mt-2">Rp 0</p>
+              <p id="kpi-persen" class="text-[11px] text-emerald-100/90 mt-1">Serapan 0%</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white p-5 shadow-lg">
+              <p class="text-xs font-bold text-orange-100">Sisa Anggaran</p>
+              <p id="kpi-sisa" class="text-xl font-black mt-2">Rp 0</p>
+              <p class="text-[11px] text-orange-100/90 mt-1">Saldo tersedia</p>
+            </div>
+            <div class="rounded-2xl bg-gradient-to-br from-purple-600 to-fuchsia-700 text-white p-5 shadow-lg">
+              <p class="text-xs font-bold text-purple-100">Total Transaksi LPJ</p>
+              <p id="kpi-jumlah" class="text-xl font-black mt-2">0 Paket</p>
+              <p class="text-[11px] text-purple-100/90 mt-1">Siap cetak 7 dokumen F4</p>
+            </div>
+          </div>
+
+          <!-- Tabel Daftar Transaksi -->
+          <div class="bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 bg-gradient-to-r from-orange-50 to-amber-50/70 border-b border-orange-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm sm:text-base font-extrabold text-orange-950">Daftar Transaksi Belanja &amp; Paket LPJ</h3>
+                <p class="text-xs text-slate-600">Klik tombol Cetak Paket untuk melihat &amp; mencetak seluruh dokumen resmi F4.</p>
+              </div>
+              <input id="search-trx" type="text" oninput="renderDashboard()" placeholder="Cari nomor, uraian, penyedia..." class="w-full sm:w-64 px-3.5 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-gradient-to-r from-orange-600 to-amber-500 text-white uppercase text-[11px]">
+                    <th class="p-3.5 font-bold">Nomor &amp; Tanggal</th>
+                    <th class="p-3.5 font-bold">Uraian Belanja &amp; Penyedia</th>
+                    <th class="p-3.5 font-bold text-center">Item</th>
+                    <th class="p-3.5 font-bold text-right">Total Nilai</th>
+                    <th class="p-3.5 font-bold text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="trx-table-body" class="divide-y divide-orange-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 2. GENERATOR PAKET SPJ                                -->
+        <!-- ===================================================== -->
+        <section id="tab-generator" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-orange-200/80 p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Generator &amp; Pratinjau Paket Lengkap SPJ BOSP</h3>
+                <p class="text-xs text-slate-500">Pilih transaksi untuk meninjau atau mencetak seluruh dokumen (Kwitansi, Nota Pesanan, Faktur, BAP, BA Distribusi, BAST, Dokumentasi).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="gen-trx-select" onchange="renderGeneratorPreview()" class="border border-orange-300 rounded-xl px-3 py-2 text-xs font-bold bg-orange-50/50 text-orange-950 max-w-xs"></select>
+                <button type="button" onclick="printFromGenerator()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-sm transition">
+                  🖨️ Cetak / Simpan PDF (F4)
+                </button>
+              </div>
+            </div>
+
+            <div id="gen-doc-tabs" class="flex flex-wrap gap-1.5 pt-2 border-t border-orange-100"></div>
+          </div>
+
+          <div id="gen-preview-area" class="bg-slate-200/80 p-4 sm:p-6 rounded-2xl border border-slate-300 overflow-x-auto"></div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 3. ANGGARAN RKAS BOSP                                 -->
+        <!-- ===================================================== -->
+        <section id="tab-anggaran" class="tab-section hidden">
+          <form onsubmit="saveBudget(event)" class="bg-white rounded-2xl border border-orange-200/80 p-6 shadow-sm space-y-5">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Pengaturan Pagu Anggaran &amp; Penerimaan Dana BOSP</h3>
+              <p class="text-xs text-slate-500">Masukkan total pagu tahunan serta rincian penerimaan Tahap 1 dan Tahap 2.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-200">
+                <label class="font-bold text-orange-950 block mb-1.5">Total Pagu Anggaran BOSP (Rp)</label>
+                <input id="bud-pagu" type="number" min="0" required class="w-full border border-orange-300 rounded-xl p-2.5 bg-white font-extrabold text-sm text-slate-900" />
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <label class="font-bold text-emerald-950 block mb-1.5">Penerimaan Tahap 1 (Rp)</label>
+                <input id="bud-tahap1" type="number" min="0" required class="w-full border border-emerald-300 rounded-xl p-2.5 bg-white font-extrabold text-sm text-slate-900" />
+              </div>
+              <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200">
+                <label class="font-bold text-sky-950 block mb-1.5">Penerimaan Tahap 2 (Rp)</label>
+                <input id="bud-tahap2" type="number" min="0" required class="w-full border border-sky-300 rounded-xl p-2.5 bg-white font-extrabold text-sm text-slate-900" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-xl text-xs font-extrabold shadow-sm transition">
+                Simpan Anggaran
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 4. LAPORAN & REKAPITULASI (7 KOLOM + PDF + CSV)       -->
+        <!-- ===================================================== -->
+        <section id="tab-laporan" class="tab-section hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-orange-200/80 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-orange-100 bg-orange-50/40 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Laporan &amp; Rekapitulasi Penggunaan Dana BOSP</h3>
+                <p class="text-xs text-slate-500">Menampilkan 7 kolom lengkap beserta perhitungan Sisa Anggaran otomatis siap ekspor ke PDF atau Excel/CSV.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="openLaporanPDFModal()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-sm transition">
+                  📄 Preview &amp; Simpan PDF
+                </button>
+                <button type="button" onclick="exportLaporanCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-sm transition">
+                  📊 Export Excel / CSV
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-orange-100/80 border-b border-orange-200 text-orange-950 uppercase text-[11px]">
+                    <th class="p-3 font-bold text-center w-12">No.</th>
+                    <th class="p-3 font-bold whitespace-nowrap">Tanggal Kwitansi</th>
+                    <th class="p-3 font-bold whitespace-nowrap">Nomor Kwitansi</th>
+                    <th class="p-3 font-bold">Uraian Belanja Lengkap</th>
+                    <th class="p-3 font-bold">Nama Penerima</th>
+                    <th class="p-3 font-bold text-right whitespace-nowrap">Jumlah Belanja</th>
+                    <th class="p-3 font-bold text-right whitespace-nowrap">Sisa Anggaran</th>
+                  </tr>
+                </thead>
+                <tbody id="laporan-table-body" class="divide-y divide-orange-100"></tbody>
+                <tfoot id="laporan-table-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 5. MASTER DATA SEKOLAH + FORMAT NOMOR DOKUMEN         -->
+        <!-- ===================================================== -->
+        <section id="tab-master" class="tab-section hidden">
+          <form onsubmit="saveSchoolData(event)" class="bg-white rounded-2xl border border-orange-200/80 p-6 shadow-sm space-y-6 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-4">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">Master Data Sekolah, Pejabat &amp; Format Nomor</h3>
+                <p class="text-xs text-slate-500">Data ini otomatis digunakan pada KOP Surat, Kwitansi, Nota Pesanan, Faktur, BAP, BAST, BA Distribusi, dan Laporan PDF.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="bg-orange-100 hover:bg-orange-200 text-orange-950 px-3.5 py-2 rounded-xl font-bold cursor-pointer transition">
+                  Upload Logo KOP
+                  <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+                </label>
+                <button type="button" onclick="removeLogo()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-bold transition">
+                  Hapus Logo
+                </button>
+              </div>
+            </div>
+
+            <!-- Identitas & KOP Surat -->
+            <div>
+              <h4 class="font-extrabold text-sm text-orange-950 mb-3">A. Identitas Sekolah &amp; KOP Surat</h4>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="font-bold block mb-1">KOP Baris 1 (Pemerintah / Yayasan)</label>
+                  <input id="sch-kop1" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">KOP Baris 2 (Dinas Pendidikan)</label>
+                  <input id="sch-kop2" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Nama Sekolah</label>
+                  <input id="sch-nama" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div class="md:col-span-2">
+                  <label class="font-bold block mb-1">Alamat Lengkap Sekolah</label>
+                  <input id="sch-alamat" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Kabupaten / Kota (Untuk Tempat TTD)</label>
+                  <input id="sch-kota" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">NPSN</label>
+                  <input id="sch-npsn" type="text" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Kode Pos / Telp / Email</label>
+                  <input id="sch-kontak" type="text" placeholder="Kode Pos: 92616 | Telp: ... | Email: ..." class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Tahun Anggaran</label>
+                  <input id="sch-tahun" type="text" required oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div class="md:col-span-3">
+                  <label class="font-bold block mb-1">Nama Bank Sekolah (Default Pemindahbukuan)</label>
+                  <input id="sch-bank" type="text" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Pejabat Penanda Tangan -->
+            <div class="pt-4 border-t border-orange-100">
+              <h4 class="font-extrabold text-sm text-orange-950 mb-3">B. Pejabat Penanda Tangan</h4>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                  <label class="font-bold block mb-1">Nama Kepala Sekolah</label>
+                  <input id="sch-kepsek" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">NIP Kepala Sekolah</label>
+                  <input id="sch-nip-kepsek" type="text" class="w-full border border-slate-300 rounded-xl p-2.5 font-mono" />
+                </div>
+                <div class="hidden md:block"></div>
+
+                <div>
+                  <label class="font-bold block mb-1">Nama Bendahara BOSP</label>
+                  <input id="sch-bendahara" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">NIP Bendahara</label>
+                  <input id="sch-nip-bendahara" type="text" class="w-full border border-slate-300 rounded-xl p-2.5 font-mono" />
+                </div>
+                <div class="hidden md:block"></div>
+
+                <div>
+                  <label class="font-bold block mb-1">Penanggung Jawab Barang (Pengurus Barang)</label>
+                  <input id="sch-pj-barang" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">NIP Penanggung Jawab Barang</label>
+                  <input id="sch-nip-barang" type="text" class="w-full border border-slate-300 rounded-xl p-2.5 font-mono" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Pangkat / Gol. PJ Barang</label>
+                  <input id="sch-pangkat-barang" type="text" placeholder="Contoh: IX" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+
+                <div class="md:col-span-2">
+                  <label class="font-bold block mb-1">Nomor SK Pengurus Barang</label>
+                  <input id="sch-sk-barang" type="text" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Tanggal SK Pengurus Barang</label>
+                  <input id="sch-tgl-sk-barang" type="text" placeholder="Contoh: 2 Januari 2026" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+
+                <div>
+                  <label class="font-bold block mb-1">Penanggung Jawab Kegiatan (Default)</label>
+                  <input id="sch-pj-kegiatan" type="text" required class="w-full border border-slate-300 rounded-xl p-2.5 font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">NIP Penanggung Jawab Kegiatan</label>
+                  <input id="sch-nip-kegiatan" type="text" class="w-full border border-slate-300 rounded-xl p-2.5 font-mono" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">Pangkat / Gol. PJ Kegiatan</label>
+                  <input id="sch-pangkat-kegiatan" type="text" placeholder="Contoh: IX" class="w-full border border-slate-300 rounded-xl p-2.5" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Fitur Format Nomor Dokumen -->
+            <div class="pt-4 border-t border-orange-100">
+              <h4 class="font-extrabold text-sm text-slate-900 mb-1">C. Format Nomor Masing-Masing Dokumen (Default Bagian Belakang)</h4>
+              <p class="text-[11px] text-slate-500 mb-3">
+                Gunakan penanda <code class="bg-orange-100 px-1.5 py-0.5 rounded font-mono font-bold text-orange-900">{NO}</code> untuk Nomor Urut transaksi dan <code class="bg-orange-100 px-1.5 py-0.5 rounded font-mono font-bold text-orange-900">{TAHUN}</code> untuk Tahun Anggaran.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-orange-50/40 p-4 rounded-2xl border border-orange-200/80">
+                <div>
+                  <label class="font-bold block mb-1 text-sky-800">1. Nomor Kwitansi (KWT)</label>
+                  <input id="fmt-kwt" type="text" oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-800" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-kwt" class="font-mono font-bold text-slate-700"></span></p>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1 text-indigo-800">2. Nomor Nota Pesanan (NP)</label>
+                  <input id="fmt-np" type="text" oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-800" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-np" class="font-mono font-bold text-slate-700"></span></p>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1 text-amber-800">3. Nomor BA Pemeriksaan (BAP)</label>
+                  <input id="fmt-bap" type="text" oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-800" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-bap" class="font-mono font-bold text-slate-700"></span></p>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1 text-emerald-800">4. Nomor BA Serah Terima Barang (BAST)</label>
+                  <input id="fmt-bast" type="text" oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-800" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-bast" class="font-mono font-bold text-slate-700"></span></p>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1 text-purple-800">5. Nomor BA Pendistribusian (DSB)</label>
+                  <input id="fmt-dsb" type="text" oninput="updateFormatNomorPreview()" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-800" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-dsb" class="font-mono font-bold text-slate-700"></span></p>
+                </div>
+                <div>
+                  <label class="font-bold block mb-1 text-slate-500">6. Nomor Faktur (Dikosongkan)</label>
+                  <input id="fmt-faktur" type="text" oninput="updateFormatNomorPreview()" placeholder="(Kosong sesuai ketentuan)" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono text-[11px] font-bold text-slate-600" />
+                  <p class="text-[10px] text-slate-500 mt-1">Preview: <span id="prev-faktur" class="font-mono italic text-slate-500"></span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2.5 rounded-xl font-extrabold shadow-sm transition">
+                Simpan Data Sekolah &amp; Format Nomor
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 6. BACKUP & RESTORE                                   -->
+        <!-- ===================================================== -->
+        <section id="tab-backup" class="tab-section hidden">
+          <div class="bg-white rounded-2xl border border-orange-200/80 p-6 shadow-sm space-y-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Backup &amp; Restore Data Aplikasi</h3>
+              <p class="text-xs text-slate-500">Cadangkan seluruh data (Master Sekolah, Format Nomor, Anggaran, Daftar Rekanan, dan Transaksi LPJ) ke file `.JSON` atau pulihkan kembali kapan saja.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <button type="button" onclick="backupDataJSON()" class="bg-slate-900 hover:bg-slate-800 text-white py-3.5 px-5 rounded-xl text-xs font-extrabold shadow-sm transition">
+                ⬇️ Unduh Backup Data (.JSON)
+              </button>
+              <label class="bg-emerald-600 hover:bg-emerald-700 text-white py-3.5 px-5 rounded-xl text-xs font-extrabold shadow-sm cursor-pointer text-center transition">
+                ⬆️ Pulihkan / Restore Data (.JSON)
+                <input type="file" accept=".json,application/json" class="hidden" onchange="restoreDataJSON(event)" />
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- 7. PENGATURAN & SISTEM                                -->
+        <!-- ===================================================== -->
+        <section id="tab-pengaturan" class="tab-section hidden">
+          <div class="bg-white rounded-2xl border border-orange-200/80 p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Pengaturan &amp; Reset Sistem</h3>
+              <p class="text-xs text-slate-500 mt-1">Kembalikan seluruh data aplikasi ke pengaturan awal (Default). Pastikan Anda sudah melakukan Backup jika diperlukan.</p>
+            </div>
+            <button type="button" onclick="openResetModal()" class="bg-rose-600 hover:bg-rose-700 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold shadow-sm transition">
+              Reset Data ke Default
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL INPUT / EDIT TRANSAKSI LPJ                          -->
+  <!-- ========================================================= -->
+  <div id="trx-modal" class="fixed inset-0 z-50 bg-black/70 hidden items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-orange-200">
+      <div class="sticky top-0 z-10 bg-gradient-to-r from-[#431407] to-orange-800 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 id="trx-modal-title" class="text-sm sm:text-base font-extrabold">Tambah Transaksi LPJ Baru</h3>
+          <p class="text-[11px] text-orange-200">Satu kali input langsung menghasilkan 7 dokumen SPJ resmi sesuai format.</p>
+        </div>
+        <button type="button" onclick="closeTrxModal()" class="px-2.5 py-1.5 rounded-lg bg-orange-900/80 hover:bg-orange-700 font-bold text-xs">
+          ✕
+        </button>
+      </div>
+
+      <form id="trx-form" onsubmit="saveTransaction(event)" class="p-5 space-y-5 text-xs">
+        <input type="hidden" id="trx-id" />
+
+        <!-- Info Umum Transaksi -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 bg-orange-50/50 p-4 rounded-xl border border-orange-200/80">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nomor Urut Dokumen</label>
+            <input id="trx-no-urut" type="text" required placeholder="Contoh: 001 atau 228" class="w-full border border-orange-400 rounded-xl px-3 py-2 bg-white font-mono font-extrabold text-orange-950" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tanggal Nota Pesanan</label>
+            <input id="trx-tgl-pesan" type="date" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tanggal Terima / BAST / Faktur</label>
+            <input id="trx-tgl-terima" type="date" required class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-orange-800 mb-1">Tanggal Kwitansi</label>
+            <input id="trx-tgl-kwitansi" type="date" required class="w-full border border-orange-400 rounded-xl px-3 py-2 bg-orange-50 font-bold text-orange-950" />
+          </div>
+
+          <div class="sm:col-span-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block font-bold text-slate-700">Komponen BOSP</label>
+              <button type="button" onclick="openMasterItemModal('komponen')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] shadow-sm transition whitespace-nowrap">
+                + Tambah Komponen
+              </button>
+            </div>
+            <select id="trx-komponen-select" onchange="selectKomponenFromDropdown(this.value)" class="w-full border border-orange-300 bg-orange-50/70 text-orange-950 font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="">-- Pilih Komponen BOSP --</option>
+            </select>
+            <input id="trx-komponen" type="text" required placeholder="Pilih dari dropdown atau ketik Komponen BOSP..." class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div class="sm:col-span-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block font-bold text-slate-700">Sub Kegiatan / Kegiatan ARKAS</label>
+              <button type="button" onclick="openMasterItemModal('subKegiatan')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-2.5 py-1 rounded-lg text-[11px] shadow-sm transition whitespace-nowrap">
+                + Tambah Sub Kegiatan
+              </button>
+            </div>
+            <select id="trx-sub-kegiatan-select" onchange="selectSubKegiatanFromDropdown(this.value)" class="w-full border border-orange-300 bg-orange-50/70 text-orange-950 font-bold rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+              <option value="">-- Pilih Sub Kegiatan ARKAS --</option>
+            </select>
+            <input id="trx-sub-kegiatan" type="text" required placeholder="Pilih dari dropdown atau ketik Sub Kegiatan..." class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-700 mb-1">Uraian Belanja Ringkas</label>
+            <input id="trx-uraian" type="text" required placeholder="Contoh: Belanja upah tukang untuk Perbaikan Tembok Kelas" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-semibold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Metode Pembayaran</label>
+            <input id="trx-metode" type="text" value="Non-Tunai (CMS Bank Sulselbar)" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Pemindahbukuan ke Bank / Rek</label>
+            <input id="trx-bank" type="text" placeholder="Bank Sulselbar / No. Rek..." class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label class="block font-bold text-slate-700 mb-1">Redaksi "Untuk Pembayaran" pada Kwitansi (Opsional, kosongkan untuk otomatis)</label>
+            <textarea id="trx-redaksi-kwt" rows="2" placeholder="Jika dikosongkan, sistem akan menyusun redaksi otomatis sesuai format PDF..." class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white"></textarea>
+          </div>
+        </div>
+
+        <!-- Info Penyedia / Toko + Dropdown & Tambah Rekanan -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div class="sm:col-span-3 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+            <label for="trx-rekanan-select" class="font-bold text-slate-800">Pilih Rekanan / Toko Tersimpan</label>
+            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+              <select id="trx-rekanan-select" onchange="selectRekananFromDropdown(this.value)" class="flex-1 sm:w-64 border border-orange-300 bg-orange-50/70 text-orange-950 font-bold rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <option value="">-- Pilih Rekanan Tersimpan --</option>
+              </select>
+              <button type="button" onclick="openRekananModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-sm transition whitespace-nowrap">
+                + Tambah Rekanan
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nama Toko / Penyedia</label>
+            <input id="trx-toko" type="text" required placeholder="Contoh: Penerima Langsung / Toko Maju" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Nama Pemilik / Penerima Uang</label>
+            <input id="trx-pemilik" type="text" required placeholder="Contoh: MURTANI" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-bold" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Jabatan Penyedia</label>
+            <input id="trx-jabatan-toko" type="text" value="Pemilik Toko" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Alamat Penyedia</label>
+            <input id="trx-alamat-toko" type="text" required placeholder="Contoh: Kambuno" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Telp / HP Penyedia</label>
+            <input id="trx-telp-toko" type="text" placeholder="0812-xxxx-xxxx" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">NPWP Penyedia (Opsional)</label>
+            <input id="trx-npwp-toko" type="text" placeholder="Kosongkan jika tidak ada" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono" />
+          </div>
+
+          <!-- Penanggung Jawab Kegiatan Per Transaksi -->
+          <div class="sm:col-span-3 pt-2 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Penanggung Jawab Kegiatan (BA Distribusi)</label>
+              <input id="trx-pj-nama" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">Pangkat / Gol. PJ Kegiatan</label>
+              <input id="trx-pj-pangkat" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">NIP PJ Kegiatan</label>
+              <input id="trx-pj-nip" type="text" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-mono" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar Barang / Jasa -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-sm text-slate-900">Daftar Rincian Barang / Jasa</h4>
+            <button type="button" onclick="addItemRow()" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg font-bold text-xs transition">
+              + Tambah Baris
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-slate-300 text-xs">
+              <thead>
+                <tr class="bg-orange-50 text-slate-800">
+                  <th class="border border-slate-300 p-2 text-left">Nama Barang / Jasa</th>
+                  <th class="border border-slate-300 p-2 w-20 text-center">Qty</th>
+                  <th class="border border-slate-300 p-2 w-24 text-center">Satuan</th>
+                  <th class="border border-slate-300 p-2 w-32 text-right">Harga Satuan</th>
+                  <th class="border border-slate-300 p-2 w-32 text-right">Subtotal</th>
+                  <th class="border border-slate-300 p-2 w-10 text-center"></th>
+                </tr>
+              </thead>
+              <tbody id="trx-items-body"></tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-2">
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Diskon (Rp)</label>
+              <input id="trx-diskon" type="number" min="0" value="0" oninput="recalcFormTotal()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-right" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">PPN 11% (Rp)</label>
+              <input id="trx-ppn" type="number" min="0" value="0" oninput="recalcFormTotal()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-right" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">PPh 22 (Rp)</label>
+              <input id="trx-pph" type="number" min="0" value="0" oninput="recalcFormTotal()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-right" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-600 mb-1">Upload Foto Dokumentasi (Opsional)</label>
+              <input id="trx-foto-input" type="file" accept="image/*" onchange="handleTrxFotoUpload(event)" class="w-full border border-slate-300 rounded-xl px-2 py-1.5 text-[11px] bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-orange-200">
+          <div>
+            <span class="text-slate-500">Total Pembayaran: </span>
+            <span id="trx-form-total" class="text-lg font-black text-emerald-700">Rp 0</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeTrxModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">
+              Batal
+            </button>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold shadow-md transition">
+              Simpan Transaksi LPJ
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL TAMBAH REKANAN / PENYEDIA BARU                      -->
+  <!-- ========================================================= -->
+  <div id="rekanan-modal" class="fixed inset-0 z-[60] bg-black/70 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Tambah Rekanan / Toko Baru</h3>
+        <button type="button" onclick="closeRekananModal()" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-600 font-bold text-xs">
+          ✕
+        </button>
+      </div>
+
+      <form id="rekanan-form" onsubmit="saveNewRekanan(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nama Toko / Rekanan</label>
+          <input id="rek-toko" type="text" required placeholder="Contoh: Toko Sinar Abadi" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Nama Pemilik / Penerima Uang</label>
+          <input id="rek-pemilik" type="text" required placeholder="Contoh: Budi Santoso" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Alamat Rekanan</label>
+          <input id="rek-alamat" type="text" required placeholder="Contoh: Jl. Persatuan Raya, Sinjai" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Telp / HP (Opsional)</label>
+            <input id="rek-telp" type="text" placeholder="0812-xxxx-xxxx" class="w-full border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">NPWP (Opsional)</label>
+            <input id="rek-npwp" type="text" placeholder="Kosongkan jika tidak ada" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeRekananModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+            Simpan &amp; Pilih Rekanan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL TAMBAH KOMPONEN BOSP / SUB KEGIATAN BARU            -->
+  <!-- ========================================================= -->
+  <div id="master-item-modal" class="fixed inset-0 z-[60] bg-black/70 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 id="master-item-title" class="text-sm sm:text-base font-extrabold text-slate-900">Tambah Data Baru</h3>
+        <button type="button" onclick="closeMasterItemModal()" class="px-2 py-1 rounded-lg hover:bg-slate-100 text-slate-600 font-bold text-xs">
+          ✕
+        </button>
+      </div>
+
+      <form id="master-item-form" onsubmit="saveMasterItem(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="master-item-type" />
+        <div>
+          <label id="master-item-label" class="block font-bold text-slate-700 mb-1">Nama Item</label>
+          <input id="master-item-input" type="text" required placeholder="Masukkan teks..." class="w-full border border-slate-300 rounded-xl px-3 py-2.5 font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          <button type="button" onclick="closeMasterItemModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition">
+            Simpan &amp; Pilih
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PREVIEW & CETAK DOKUMEN LPJ                         -->
+  <!-- ========================================================= -->
+  <div id="print-modal" class="fixed inset-0 z-50 bg-black/75 hidden flex-col items-center justify-start overflow-y-auto p-3 sm:p-6">
+    <div class="w-full max-w-4xl bg-[#431407] text-white rounded-t-2xl p-4 flex flex-col gap-3 sticky top-0 z-10 shadow-xl no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="print-modal-title" class="text-sm font-extrabold">Preview &amp; Cetak Dokumen LPJ (F4)</h3>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="executePrintArea('print-area')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md transition">
+            🖨️ Cetak / Simpan PDF (F4)
+          </button>
+          <button type="button" onclick="closePrintModal()" class="bg-orange-900 hover:bg-orange-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+            ✕ Tutup
+          </button>
+        </div>
+      </div>
+      <div id="print-doc-tabs" class="flex flex-wrap gap-1.5 pt-2 border-t border-orange-900/80"></div>
+    </div>
+    <div id="print-area" class="w-full max-w-4xl bg-slate-200 p-4 sm:p-6 rounded-b-2xl"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PREVIEW & CETAK LAPORAN REKAPITULASI PDF            -->
+  <!-- ========================================================= -->
+  <div id="laporan-pdf-modal" class="fixed inset-0 z-50 bg-black/75 hidden flex-col items-center justify-start overflow-y-auto p-3 sm:p-6">
+    <div class="w-full max-w-5xl bg-[#431407] text-white rounded-t-2xl p-4 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-10 shadow-xl no-print">
+      <h3 class="text-sm font-extrabold">Preview Laporan &amp; Rekapitulasi Dana BOSP (Siap Simpan PDF)</h3>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="executePrintArea('laporan-pdf-area')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-extrabold shadow-md transition">
+          🖨️ Cetak / Simpan PDF
+        </button>
+        <button type="button" onclick="closeLaporanPDFModal()" class="bg-orange-900 hover:bg-orange-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition">
+          ✕ Tutup
+        </button>
+      </div>
+    </div>
+    <div id="laporan-pdf-area" class="w-full max-w-5xl bg-slate-200 p-4 sm:p-6 rounded-b-2xl"></div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL KONFIRMASI RESET DATA                               -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 z-[70] bg-black/75 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <h3 class="text-base font-extrabold text-rose-700">Konfirmasi Reset Data</h3>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Apakah Anda yakin ingin mengembalikan seluruh data (Master Sekolah, Format Nomor, Anggaran, Rekanan, dan Transaksi) ke pengaturan awal?
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">
+          Batal
+        </button>
+        <button type="button" onclick="executeResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">
+          Ya, Reset Default
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LOGIKA APLIKASI (VANILLA JAVASCRIPT BERSIH & TERSTRUKTUR) -->
+  <!-- ========================================================= -->
+  <script>
+    // ==========================================
+    // 1. KONSTANTA STORAGE & DATA DEFAULT
+    // ==========================================
+    const APP_PASSWORD = '1234';
+    const STORAGE_SCHOOL = 'lpj_bosp_sederhana_school_v2';
+    const STORAGE_TRX = 'lpj_bosp_sederhana_trx_v2';
+    const STORAGE_BUDGET = 'lpj_bosp_sederhana_budget_v2';
+    const STORAGE_REKANAN = 'lpj_bosp_sederhana_rekanan_v2';
+    const STORAGE_KOMPONEN = 'lpj_bosp_sederhana_komponen_v2';
+    const STORAGE_SUB_KEGIATAN = 'lpj_bosp_sederhana_subkegiatan_v2';
+
+    const DEFAULT_SCHOOL = {
+      kop1: 'PEMERINTAH PROVINSI SULAWESI SELATAN',
+      kop2: 'DINAS PENDIDIKAN',
+      nama: 'UPT SMK NEGERI 4 SINJAI',
+      alamat: 'Pulau Kambuno Desa Pulau Harapan Kec. Pulau Sembilan Sinjai',
+      kota: 'Sinjai',
+      npsn: '69753657',
+      kontak: 'Kode Pos: 92616 | Telp: 081241164063 | Email: smkn4sinjaip9@gmail.com',
+      tahun: '2026',
+      bank: 'Bank Sulselbar Cabang Sinjai',
+      kepsek: 'Andi Aminah, S.Pd., Gr',
+      nipKepsek: '19701009 200604 2 002',
+      bendahara: 'SUARDI',
+      nipBendahara: '198803112025211045',
+      pjBarang: 'Irwan Elvin, S.Pd',
+      nipBarang: '198806152022211008',
+      pangkatBarang: 'IX',
+      skBarang: '421.5/ 010- UPT SMKN.4/SJ/DISDIK Tahun 2026',
+      tglSkBarang: '2 Januari 2026',
+      pjKegiatan: 'MUTMAINNAH',
+      nipKegiatan: '199207012023212041',
+      pangkatKegiatan: 'IX',
+      logoDataUrl: '',
+      formatNomor: {
+        kwt: '900/{NO}/ SMKN4-SJ/KWT/BOSP/{TAHUN}',
+        np: '900/{NO}/SMKN4-SJ/NP/BOSP/{TAHUN}',
+        bap: '900/{NO}/SMKN4-SJ/BAP/BOSP/{TAHUN}',
+        bast: '900/{NO}/SMKN4-SJ/BAST/BOSP/{TAHUN}',
+        dsb: '900/{NO}/SMKN4-SJ/DSB/BOSP/{TAHUN}',
+        faktur: ''
+      }
+    };
+
+    const DEFAULT_BUDGET = {
+      pagu: 100000000,
+      tahap1: 50000000,
+      tahap2: 50000000
+    };
+
+    const DEFAULT_REKANAN = [];
+
+    const DEFAULT_KOMPONEN = [
+      'Penerimaan Peserta Didik Baru',
+      'Pengembangan Perpustakaan',
+      'Pelaksanaan Kegiatan Pembelajaran dan Ekstrakurikuler',
+      'Pelaksanaan Kegiatan Asesmen/Evaluasi Pembelajaran',
+      'Pelaksanaan Administrasi Kegiatan Sekolah',
+      'Pengembangan Profesi Pendidik dan Tenaga Kependidikan',
+      'Pembiayaan Langganan Daya dan Jasa',
+      'Pemeliharaan Sarana dan Prasarana Sekolah',
+      'Penyediaan Alat Multi Media Pembelajaran',
+      'Penyelenggaraan Kegiatan Peningkatan Kompetensi Keahlian',
+      'Pembayaran Honor'
+    ];
+
+    const DEFAULT_SUB_KEGIATAN = [
+      '05.08.01 Pemeliharaan Prasarana Lahan, Bangunan dan Ruang',
+      '05.08.03 Pemeliharaan Peralatan Sekolah',
+      '05.08.04 Pengadaan Perlengkapan Sekolah diluar komponen penyediaan alat multimedia pembelajaran',
+      '06.05.07 Pengadaan Bahan Pembelajaran dan Praktik (termasuk Kejuruan/Bengkel)',
+      '06.05.08 Pembelian Bahan Habis Pakai untuk mendukung pembelajaran dan administrasi sekolah (ATK, Tinta, dsb)',
+      '06.05.09 Pembelian bahan habis pakai/alat penunjang kebersihan dan sanitasi sekolah',
+      '06.07.01 Pembayaran daya listrik',
+      '06.07.05 Pembayaran jasa internet',
+      '07.10.05 Penyelenggaraan kegiatan uji kompetensi keahlian, sertifikasi kejuruan Peserta Didik SMK'
+    ];
+
+    const DEFAULT_TRANSACTIONS = [
+      {
+        id: 'TRX-SAMPLE-1',
+        noUrut: '228',
+        tglPesan: '2026-11-23',
+        tglTerima: '2026-11-23',
+        tglKwitansi: '2026-11-26',
+        komponen: 'Pemeliharaan Sarana dan Prasarana Sekolah',
+        subKegiatan: '05.08.01 Pemeliharaan Prasarana Lahan, Bangunan dan Ruang',
+        uraian: 'Belanja upah tukang untuk Kegiatan Perbaikan Tembok Kelas',
+        metode: 'Non-Tunai (CMS Bank Sulselbar)',
+        bank: 'Bank Sulselbar Cabang Sinjai',
+        redaksiKwitansi: '',
+        toko: 'Penerima Langsung',
+        pemilik: 'MURTANI',
+        jabatanToko: 'Pemilik Toko',
+        alamatToko: 'Kambuno',
+        telpToko: '',
+        npwp: '',
+        pjNama: 'MUTMAINNAH',
+        pjPangkat: 'IX',
+        pjNip: '199207012023212041',
+        diskon: 0,
+        ppn: 0,
+        pph: 0,
+        fotoDataUrl: '',
+        items: [
+          { nama: 'Upah Tukang', qty: 5, satuan: 'Hari', harga: 120000 }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. UTILITAS STORAGE, FORMATTER & TERBILANG
+    // ==========================================
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return JSON.parse(JSON.stringify(fallback));
+        const parsed = JSON.parse(raw);
+        if (key === STORAGE_SCHOOL) {
+          return {
+            ...DEFAULT_SCHOOL,
+            ...parsed,
+            formatNomor: { ...DEFAULT_SCHOOL.formatNomor, ...(parsed.formatNomor || {}) }
+          };
+        }
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        showToast('Penyimpanan browser penuh. Hapus foto besar atau backup data.', 'error');
+      }
+    }
+
+    let schoolData = loadFromStorage(STORAGE_SCHOOL, DEFAULT_SCHOOL);
+    let budgetData = loadFromStorage(STORAGE_BUDGET, DEFAULT_BUDGET);
+    let transactions = loadFromStorage(STORAGE_TRX, DEFAULT_TRANSACTIONS);
+    let rekananList = loadFromStorage(STORAGE_REKANAN, DEFAULT_REKANAN);
+    let komponenList = loadFromStorage(STORAGE_KOMPONEN, DEFAULT_KOMPONEN);
+    let subKegiatanList = loadFromStorage(STORAGE_SUB_KEGIATAN, DEFAULT_SUB_KEGIATAN);
+    let currentPrintTrxId = null;
+    let currentPrintDoc = 'SEMUA';
+    let currentGenDoc = 'SEMUA';
+    let tempTrxFotoDataUrl = '';
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return 'Rp ' + new Intl.NumberFormat('id-ID').format(Math.round(n));
+    }
+
+    function formatAngka(num) {
+      const n = Number(num) || 0;
+      return new Intl.NumberFormat('id-ID').format(Math.round(n));
+    }
+
+    function terbilang(nilai) {
+      const n = Math.abs(Math.floor(Number(nilai) || 0));
+      const huruf = ['', 'Satu', 'Dua', 'Tiga', 'Empat', 'Lima', 'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh', 'Sebelas'];
+      let res = '';
+      if (n < 12) res = huruf[n];
+      else if (n < 20) res = terbilang(n - 10) + ' Belas';
+      else if (n < 100) res = terbilang(Math.floor(n / 10)) + ' Puluh ' + terbilang(n % 10);
+      else if (n < 200) res = 'Seratus ' + terbilang(n - 100);
+      else if (n < 1000) res = terbilang(Math.floor(n / 100)) + ' Ratus ' + terbilang(n % 100);
+      else if (n < 2000) res = 'Seribu ' + terbilang(n - 1000);
+      else if (n < 1000000) res = terbilang(Math.floor(n / 1000)) + ' Ribu ' + terbilang(n % 1000);
+      else if (n < 1000000000) res = terbilang(Math.floor(n / 1000000)) + ' Juta ' + terbilang(n % 1000000);
+      else res = terbilang(Math.floor(n / 1000000000)) + ' Miliar ' + terbilang(n % 1000000000);
+      return res.replace(/\s+/g, ' ').trim();
+    }
+
+    function formatTerbilangRupiah(nilai) {
+      const n = Math.floor(Number(nilai) || 0);
+      if (n <= 0) return 'Nol Rupiah';
+      return terbilang(n) + ' Rupiah';
+    }
+
+    function parseTanggalIndo(dateStr) {
+      if (!dateStr) return { hari: '-', tgl: '-', bulan: '-', tahun: '-', lengkap: '-' };
+      const parts = dateStr.split('-');
+      const d = parts.length === 3 ? new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])) : new Date(dateStr);
+      if (isNaN(d.getTime())) return { hari: '-', tgl: '-', bulan: '-', tahun: '-', lengkap: dateStr };
+      const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const bulanList = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      const hari = hariList[d.getDay()];
+      const tgl = d.getDate();
+      const bulan = bulanList[d.getMonth()];
+      const tahun = d.getFullYear();
+      return { hari, tgl, bulan, tahun, lengkap: `${tgl} ${bulan} ${tahun}` };
+    }
+
+    function calcTrxTotals(trx) {
+      const subtotal = (trx.items || []).reduce((sum, it) => sum + ((Number(it.qty) || 0) * (Number(it.harga) || 0)), 0);
+      const diskon = Number(trx.diskon) || 0;
+      const ppn = Number(trx.ppn) || 0;
+      const pph = Number(trx.pph) || 0;
+      const total = subtotal - diskon + ppn + pph;
+      return { subtotal, diskon, ppn, pph, total };
+    }
+
+    function getNomorSurat(noUrut, jenis) {
+      const fmt = schoolData.formatNomor || DEFAULT_SCHOOL.formatNomor;
+      const template = fmt[jenis] !== undefined ? fmt[jenis] : '';
+      if (!template || !template.trim()) return '';
+      return template
+        .replace(/\{NO\}/g, String(noUrut || '').trim())
+        .replace(/\{TAHUN\}/g, String(schoolData.tahun || '2026').trim());
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+      box.className = 'fixed bottom-5 right-5 z-[90] flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-2xl border text-xs font-bold transition no-print ' +
+        (type === 'error' ? 'bg-rose-600 text-white border-rose-700' : 'bg-[#431407] text-white border-orange-700');
+      icon.textContent = type === 'error' ? '⚠️' : '✅';
+      text.textContent = msg;
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 3200);
+    }
+
+    // ==========================================
+    // 3. NAVIGASI SIDEBAR & HEADER
+    // ==========================================
+    const MENU_TITLES = {
+      dashboard: 'Dashboard Utama',
+      generator: 'Generator Paket SPJ',
+      anggaran: 'Anggaran RKAS BOSP',
+      laporan: 'Laporan & Rekapitulasi',
+      master: 'Master Data Sekolah',
+      backup: 'Backup & Restore',
+      pengaturan: 'Pengaturan & Sistem'
+    };
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById('tab-' + tabId);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-menu') === tabId;
+        btn.className = 'nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold transition text-left ' +
+          (isCurrent ? 'bg-orange-500 text-white shadow-lg shadow-black/30' : 'text-orange-100/90 hover:bg-orange-900/60 hover:text-white');
+      });
+
+      document.getElementById('page-title').textContent = MENU_TITLES[tabId] || 'Dashboard Utama';
+      toggleMobileSidebar(false);
+
+      if (tabId === 'dashboard') renderDashboard();
+      else if (tabId === 'generator') renderGeneratorPage();
+      else if (tabId === 'anggaran') renderBudget();
+      else if (tabId === 'laporan') renderLaporan();
+      else if (tabId === 'master') fillSchoolForm();
+    }
+
+    function updateHeaderSchool() {
+      document.getElementById('sidebar-school-name').textContent = schoolData.nama || 'Nama Sekolah';
+      document.getElementById('sidebar-school-meta').textContent = `TA ${schoolData.tahun || '2026'} • NPSN ${schoolData.npsn || '-'}`;
+      document.getElementById('header-school-subtitle').textContent = `${schoolData.nama || 'Nama Sekolah'} • Tahun Anggaran ${schoolData.tahun || '2026'}`;
+
+      const loginName = document.getElementById('login-school-name');
+      const loginMeta = document.getElementById('login-school-meta');
+      const loginLogo = document.getElementById('login-logo-box');
+      if (loginName) loginName.textContent = schoolData.nama || 'Nama Sekolah';
+      if (loginMeta) loginMeta.textContent = `Aplikasi Pelaporan LPJ Dana BOSP • TA ${schoolData.tahun || '2026'}`;
+      if (loginLogo) {
+        if (schoolData.logoDataUrl) {
+          loginLogo.innerHTML = `<img src="${schoolData.logoDataUrl}" alt="Logo" class="w-12 h-12 object-contain rounded-lg" />`;
+        } else {
+          loginLogo.textContent = 'B';
+        }
+      }
+    }
+
+    // ==========================================
+    // 3B. LOGIN HALAMAN DEPAN & KELUAR APLIKASI
+    // ==========================================
+    function clearLoginError() {
+      const errBox = document.getElementById('login-error');
+      if (errBox) {
+        errBox.classList.add('hidden');
+        errBox.classList.remove('flex');
+      }
+    }
+
+    function toggleLoginPassword() {
+      const input = document.getElementById('login-password');
+      const btn = document.getElementById('toggle-pass-btn');
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+      if (btn) btn.textContent = isPassword ? '🙈' : '👁️';
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('login-password');
+      const val = (input.value || '').trim();
+      if (val === APP_PASSWORD) {
+        clearLoginError();
+        input.value = '';
+        input.type = 'password';
+        document.getElementById('toggle-pass-btn').textContent = '👁️';
+
+        const loginScreen = document.getElementById('login-screen');
+        const appShell = document.getElementById('app-shell');
+        loginScreen.classList.add('hidden');
+        loginScreen.classList.remove('flex');
+        appShell.classList.remove('hidden');
+        appShell.classList.add('flex');
+
+        showToast('Berhasil masuk ke aplikasi LPJ Dana BOSP!');
+      } else {
+        const errBox = document.getElementById('login-error');
+        document.getElementById('login-error-text').textContent = 'Password salah! Silakan masukkan password yang benar.';
+        errBox.classList.remove('hidden');
+        errBox.classList.add('flex');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function handleLogout() {
+      toggleMobileSidebar(false);
+      const loginScreen = document.getElementById('login-screen');
+      const appShell = document.getElementById('app-shell');
+      appShell.classList.add('hidden');
+      appShell.classList.remove('flex');
+      loginScreen.classList.remove('hidden');
+      loginScreen.classList.add('flex');
+      clearLoginError();
+      const input = document.getElementById('login-password');
+      if (input) {
+        input.value = '';
+        setTimeout(() => input.focus(), 50);
+      }
+      showToast('Aplikasi telah dikunci.');
+    }
+
+    // ==========================================
+    // 4. DASHBOARD UTAMA
+    // ==========================================
+    function renderDashboard() {
+      const pagu = Number(budgetData.pagu) || 0;
+      const realisasi = transactions.reduce((sum, t) => sum + calcTrxTotals(t).total, 0);
+      const sisa = pagu - realisasi;
+      const persen = pagu > 0 ? ((realisasi / pagu) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-pagu').textContent = formatRupiah(pagu);
+      document.getElementById('kpi-realisasi').textContent = formatRupiah(realisasi);
+      document.getElementById('kpi-persen').textContent = `Serapan ${persen}% dari total pagu`;
+      document.getElementById('kpi-sisa').textContent = formatRupiah(sisa);
+      document.getElementById('kpi-jumlah').textContent = `${transactions.length} Paket`;
+
+      const q = (document.getElementById('search-trx')?.value || '').trim().toLowerCase();
+      const filtered = transactions.filter(t => {
+        if (!q) return true;
+        const noKwt = getNomorSurat(t.noUrut, 'kwt').toLowerCase();
+        return noKwt.includes(q) || (t.uraian || '').toLowerCase().includes(q) || (t.toko || '').toLowerCase().includes(q) || (t.pemilik || '').toLowerCase().includes(q);
+      });
+
+      const tbody = document.getElementById('trx-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-500">Belum ada data transaksi. Klik tombol <b>+ Tambah Transaksi LPJ</b> di kanan atas.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const totals = calcTrxTotals(t);
+        const noKwt = getNomorSurat(t.noUrut, 'kwt') || `No. ${t.noUrut}`;
+        const tgl = parseTanggalIndo(t.tglKwitansi || t.tglTerima).lengkap;
+        return `
+          <tr class="hover:bg-orange-50/50 transition">
+            <td class="p-3.5 align-top">
+              <span class="inline-block font-mono font-extrabold text-[11px] bg-orange-100 text-orange-950 px-2.5 py-1 rounded-lg">${escapeHtml(noKwt)}</span>
+              <p class="text-[11px] text-slate-500 mt-1">Tgl: ${escapeHtml(tgl)}</p>
+            </td>
+            <td class="p-3.5 align-top">
+              <p class="font-bold text-slate-900">${escapeHtml(t.uraian)}</p>
+              <p class="text-[11px] text-orange-700 font-semibold mt-0.5">${escapeHtml(t.toko)} (${escapeHtml(t.pemilik)})</p>
+              <p class="text-[10px] text-slate-500">${escapeHtml(t.komponen || '')}</p>
+            </td>
+            <td class="p-3.5 text-center align-top font-bold text-slate-700">${(t.items || []).length} Item</td>
+            <td class="p-3.5 text-right align-top">
+              <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-lg whitespace-nowrap">${formatRupiah(totals.total)}</span>
+            </td>
+            <td class="p-3.5 align-top">
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
+                <button type="button" onclick="openPrintModal('${t.id}', 'SEMUA')" class="bg-slate-900 hover:bg-slate-800 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold transition">
+                  🖨️ Cetak Paket
+                </button>
+                <button type="button" onclick="openTrxModal('${t.id}')" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold transition">
+                  ✏️ Edit
+                </button>
+                <button type="button" onclick="deleteTransaction('${t.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 5. MODAL TRANSAKSI & DROPDOWN REKANAN
+    // ==========================================
+    function renderRekananDropdown(selectedIdx = '') {
+      const select = document.getElementById('trx-rekanan-select');
+      if (!select) return;
+      let html = '<option value="">-- Pilih Rekanan Tersimpan --</option>';
+      rekananList.forEach((rek, idx) => {
+        const label = rek.npwp ? `${rek.toko} (${rek.pemilik} - NPWP: ${rek.npwp})` : `${rek.toko} (${rek.pemilik})`;
+        html += `<option value="${idx}">${escapeHtml(label)}</option>`;
+      });
+      select.innerHTML = html;
+      select.value = selectedIdx !== '' ? String(selectedIdx) : '';
+    }
+
+    function selectRekananFromDropdown(val) {
+      if (val === '' || val === null || val === undefined) return;
+      const rek = rekananList[Number(val)];
+      if (!rek) return;
+      document.getElementById('trx-toko').value = rek.toko || '';
+      document.getElementById('trx-pemilik').value = rek.pemilik || '';
+      document.getElementById('trx-alamat-toko').value = rek.alamatToko || '';
+      document.getElementById('trx-telp-toko').value = rek.telpToko || '';
+      document.getElementById('trx-npwp-toko').value = rek.npwp || '';
+      showToast(`Data rekanan "${rek.toko}" diterapkan.`);
+    }
+
+    function openRekananModal() {
+      document.getElementById('rek-toko').value = '';
+      document.getElementById('rek-pemilik').value = '';
+      document.getElementById('rek-alamat').value = '';
+      document.getElementById('rek-telp').value = '';
+      document.getElementById('rek-npwp').value = '';
+      const modal = document.getElementById('rekanan-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRekananModal() {
+      const modal = document.getElementById('rekanan-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveNewRekanan(event) {
+      event.preventDefault();
+      const newRek = {
+        toko: document.getElementById('rek-toko').value.trim(),
+        pemilik: document.getElementById('rek-pemilik').value.trim(),
+        alamatToko: document.getElementById('rek-alamat').value.trim(),
+        telpToko: document.getElementById('rek-telp').value.trim(),
+        npwp: document.getElementById('rek-npwp').value.trim()
+      };
+      if (!newRek.toko) {
+        showToast('Nama Toko / Rekanan wajib diisi.', 'error');
+        return;
+      }
+      rekananList.push(newRek);
+      saveToStorage(STORAGE_REKANAN, rekananList);
+      const newIdx = rekananList.length - 1;
+      renderRekananDropdown(newIdx);
+      selectRekananFromDropdown(newIdx);
+      closeRekananModal();
+      showToast(`Rekanan "${newRek.toko}" berhasil disimpan & dipilih!`);
+    }
+
+    function renderKomponenDropdown(selectedValue = '') {
+      const select = document.getElementById('trx-komponen-select');
+      if (!select) return;
+      let html = '<option value="">-- Pilih Komponen BOSP --</option>';
+      komponenList.forEach(item => {
+        html += `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`;
+      });
+      select.innerHTML = html;
+      select.value = komponenList.includes(selectedValue) ? selectedValue : '';
+    }
+
+    function selectKomponenFromDropdown(val) {
+      if (!val) return;
+      document.getElementById('trx-komponen').value = val;
+    }
+
+    function renderSubKegiatanDropdown(selectedValue = '') {
+      const select = document.getElementById('trx-sub-kegiatan-select');
+      if (!select) return;
+      let html = '<option value="">-- Pilih Sub Kegiatan ARKAS --</option>';
+      subKegiatanList.forEach(item => {
+        html += `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`;
+      });
+      select.innerHTML = html;
+      select.value = subKegiatanList.includes(selectedValue) ? selectedValue : '';
+    }
+
+    function selectSubKegiatanFromDropdown(val) {
+      if (!val) return;
+      document.getElementById('trx-sub-kegiatan').value = val;
+    }
+
+    function openMasterItemModal(type) {
+      const modal = document.getElementById('master-item-modal');
+      document.getElementById('master-item-type').value = type;
+      const input = document.getElementById('master-item-input');
+      input.value = '';
+
+      if (type === 'komponen') {
+        document.getElementById('master-item-title').textContent = 'Tambah Komponen BOSP Baru';
+        document.getElementById('master-item-label').textContent = 'Nama Komponen BOSP';
+        input.placeholder = 'Contoh: Pemeliharaan Sarana dan Prasarana Sekolah';
+      } else {
+        document.getElementById('master-item-title').textContent = 'Tambah Sub Kegiatan Baru';
+        document.getElementById('master-item-label').textContent = 'Kode & Nama Sub Kegiatan';
+        input.placeholder = 'Contoh: 05.08.01 Pemeliharaan Prasarana Lahan, Bangunan dan Ruang';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeMasterItemModal() {
+      const modal = document.getElementById('master-item-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveMasterItem(event) {
+      event.preventDefault();
+      const type = document.getElementById('master-item-type').value;
+      const val = document.getElementById('master-item-input').value.trim();
+      if (!val) {
+        showToast('Isian tidak boleh kosong.', 'error');
+        return;
+      }
+
+      if (type === 'komponen') {
+        if (!komponenList.includes(val)) {
+          komponenList.push(val);
+          saveToStorage(STORAGE_KOMPONEN, komponenList);
+        }
+        renderKomponenDropdown(val);
+        document.getElementById('trx-komponen').value = val;
+        showToast('Komponen BOSP baru berhasil disimpan & dipilih!');
+      } else {
+        if (!subKegiatanList.includes(val)) {
+          subKegiatanList.push(val);
+          saveToStorage(STORAGE_SUB_KEGIATAN, subKegiatanList);
+        }
+        renderSubKegiatanDropdown(val);
+        document.getElementById('trx-sub-kegiatan').value = val;
+        showToast('Sub Kegiatan baru berhasil disimpan & dipilih!');
+      }
+
+      closeMasterItemModal();
+    }
+
+    function openTrxModal(trxId = null) {
+      const modal = document.getElementById('trx-modal');
+      const title = document.getElementById('trx-modal-title');
+      const today = new Date().toISOString().split('T')[0];
+
+      renderRekananDropdown();
+      document.getElementById('trx-foto-input').value = '';
+
+      if (trxId) {
+        const trx = transactions.find(t => t.id === trxId);
+        if (!trx) return;
+        title.textContent = `Edit Transaksi LPJ (No. ${trx.noUrut})`;
+        document.getElementById('trx-id').value = trx.id;
+        document.getElementById('trx-no-urut').value = trx.noUrut || '';
+        document.getElementById('trx-tgl-pesan').value = trx.tglPesan || today;
+        document.getElementById('trx-tgl-terima').value = trx.tglTerima || today;
+        document.getElementById('trx-tgl-kwitansi').value = trx.tglKwitansi || today;
+        document.getElementById('trx-komponen').value = trx.komponen || '';
+        renderKomponenDropdown(trx.komponen || '');
+        document.getElementById('trx-sub-kegiatan').value = trx.subKegiatan || '';
+        renderSubKegiatanDropdown(trx.subKegiatan || '');
+        document.getElementById('trx-uraian').value = trx.uraian || '';
+        document.getElementById('trx-metode').value = trx.metode || 'Non-Tunai (CMS Bank Sulselbar)';
+        document.getElementById('trx-bank').value = trx.bank || schoolData.bank || '';
+        document.getElementById('trx-redaksi-kwt').value = trx.redaksiKwitansi || '';
+        document.getElementById('trx-toko').value = trx.toko || '';
+        document.getElementById('trx-pemilik').value = trx.pemilik || '';
+        document.getElementById('trx-jabatan-toko').value = trx.jabatanToko || 'Pemilik Toko';
+        document.getElementById('trx-alamat-toko').value = trx.alamatToko || '';
+        document.getElementById('trx-telp-toko').value = trx.telpToko || '';
+        document.getElementById('trx-npwp-toko').value = trx.npwp || '';
+        document.getElementById('trx-pj-nama').value = trx.pjNama || schoolData.pjKegiatan || '';
+        document.getElementById('trx-pj-pangkat').value = trx.pjPangkat || schoolData.pangkatKegiatan || '';
+        document.getElementById('trx-pj-nip').value = trx.pjNip || schoolData.nipKegiatan || '';
+        document.getElementById('trx-diskon').value = Number(trx.diskon) || 0;
+        document.getElementById('trx-ppn').value = Number(trx.ppn) || 0;
+        document.getElementById('trx-pph').value = Number(trx.pph) || 0;
+        tempTrxFotoDataUrl = trx.fotoDataUrl || '';
+
+        const tbody = document.getElementById('trx-items-body');
+        tbody.innerHTML = '';
+        (trx.items && trx.items.length ? trx.items : [{ nama: '', qty: 1, satuan: 'Unit', harga: 0 }]).forEach(it => addItemRow(it));
+      } else {
+        title.textContent = 'Tambah Transaksi LPJ Baru';
+        document.getElementById('trx-id').value = '';
+        document.getElementById('trx-no-urut').value = String(transactions.length + 1).padStart(3, '0');
+        document.getElementById('trx-tgl-pesan').value = today;
+        document.getElementById('trx-tgl-terima').value = today;
+        document.getElementById('trx-tgl-kwitansi').value = today;
+        const defaultKomp = komponenList[0] || 'Pelaksanaan Administrasi Kegiatan Sekolah';
+        document.getElementById('trx-komponen').value = defaultKomp;
+        renderKomponenDropdown(defaultKomp);
+        document.getElementById('trx-sub-kegiatan').value = '';
+        renderSubKegiatanDropdown('');
+        document.getElementById('trx-uraian').value = '';
+        document.getElementById('trx-metode').value = 'Non-Tunai (CMS Bank Sulselbar)';
+        document.getElementById('trx-bank').value = schoolData.bank || '';
+        document.getElementById('trx-redaksi-kwt').value = '';
+        document.getElementById('trx-toko').value = '';
+        document.getElementById('trx-pemilik').value = '';
+        document.getElementById('trx-jabatan-toko').value = 'Pemilik Toko';
+        document.getElementById('trx-alamat-toko').value = '';
+        document.getElementById('trx-telp-toko').value = '';
+        document.getElementById('trx-npwp-toko').value = '';
+        document.getElementById('trx-pj-nama').value = schoolData.pjKegiatan || '';
+        document.getElementById('trx-pj-pangkat').value = schoolData.pangkatKegiatan || '';
+        document.getElementById('trx-pj-nip').value = schoolData.nipKegiatan || '';
+        document.getElementById('trx-diskon').value = 0;
+        document.getElementById('trx-ppn').value = 0;
+        document.getElementById('trx-pph').value = 0;
+        tempTrxFotoDataUrl = '';
+
+        const tbody = document.getElementById('trx-items-body');
+        tbody.innerHTML = '';
+        addItemRow({ nama: '', qty: 1, satuan: 'Unit', harga: 0 });
+      }
+
+      recalcFormTotal();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTrxModal() {
+      const modal = document.getElementById('trx-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addItemRow(item = { nama: '', qty: 1, satuan: 'Unit', harga: 0 }) {
+      const tbody = document.getElementById('trx-items-body');
+      const tr = document.createElement('tr');
+      tr.className = 'item-row';
+      tr.innerHTML = `
+        <td class="border border-slate-300 p-1.5">
+          <input type="text" required value="${escapeHtml(item.nama || '')}" placeholder="Nama barang/jasa..." class="item-nama w-full border border-slate-200 rounded-lg px-2 py-1.5" />
+        </td>
+        <td class="border border-slate-300 p-1.5">
+          <input type="number" min="1" required value="${Number(item.qty) || 1}" oninput="recalcFormTotal()" class="item-qty w-full border border-slate-200 rounded-lg px-2 py-1.5 text-center" />
+        </td>
+        <td class="border border-slate-300 p-1.5">
+          <input type="text" required value="${escapeHtml(item.satuan || 'Unit')}" class="item-satuan w-full border border-slate-200 rounded-lg px-2 py-1.5 text-center" />
+        </td>
+        <td class="border border-slate-300 p-1.5">
+          <input type="number" min="0" required value="${Number(item.harga) || 0}" oninput="recalcFormTotal()" class="item-harga w-full border border-slate-200 rounded-lg px-2 py-1.5 text-right" />
+        </td>
+        <td class="border border-slate-300 p-1.5 text-right font-bold text-slate-800 item-subtotal whitespace-nowrap">Rp 0</td>
+        <td class="border border-slate-300 p-1.5 text-center">
+          <button type="button" onclick="removeItemRow(this)" class="text-rose-600 hover:text-rose-800 font-bold px-1.5 py-0.5 rounded">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      recalcFormTotal();
+    }
+
+    function removeItemRow(btn) {
+      const tbody = document.getElementById('trx-items-body');
+      if (tbody.querySelectorAll('.item-row').length <= 1) {
+        showToast('Minimal harus ada 1 baris barang/jasa.', 'error');
+        return;
+      }
+      btn.closest('tr').remove();
+      recalcFormTotal();
+    }
+
+    function recalcFormTotal() {
+      let subtotal = 0;
+      document.querySelectorAll('#trx-items-body .item-row').forEach(tr => {
+        const qty = Number(tr.querySelector('.item-qty').value) || 0;
+        const harga = Number(tr.querySelector('.item-harga').value) || 0;
+        const sub = qty * harga;
+        subtotal += sub;
+        tr.querySelector('.item-subtotal').textContent = formatRupiah(sub);
+      });
+      const diskon = Number(document.getElementById('trx-diskon').value) || 0;
+      const ppn = Number(document.getElementById('trx-ppn').value) || 0;
+      const pph = Number(document.getElementById('trx-pph').value) || 0;
+      const total = subtotal - diskon + ppn + pph;
+      document.getElementById('trx-form-total').textContent = formatRupiah(total);
+    }
+
+    function handleTrxFotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 720;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxW) {
+            h = Math.round((h * maxW) / w);
+            w = maxW;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          tempTrxFotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          showToast('Foto dokumentasi siap disimpan.');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveTransaction(event) {
+      event.preventDefault();
+      const items = [];
+      document.querySelectorAll('#trx-items-body .item-row').forEach(tr => {
+        items.push({
+          nama: tr.querySelector('.item-nama').value.trim(),
+          qty: Number(tr.querySelector('.item-qty').value) || 1,
+          satuan: tr.querySelector('.item-satuan').value.trim() || 'Unit',
+          harga: Number(tr.querySelector('.item-harga').value) || 0
+        });
+      });
+
+      const existingId = document.getElementById('trx-id').value;
+      const payload = {
+        id: existingId || ('TRX-' + Date.now()),
+        noUrut: document.getElementById('trx-no-urut').value.trim(),
+        tglPesan: document.getElementById('trx-tgl-pesan').value,
+        tglTerima: document.getElementById('trx-tgl-terima').value,
+        tglKwitansi: document.getElementById('trx-tgl-kwitansi').value,
+        komponen: document.getElementById('trx-komponen').value.trim(),
+        subKegiatan: document.getElementById('trx-sub-kegiatan').value.trim(),
+        uraian: document.getElementById('trx-uraian').value.trim(),
+        metode: document.getElementById('trx-metode').value.trim(),
+        bank: document.getElementById('trx-bank').value.trim(),
+        redaksiKwitansi: document.getElementById('trx-redaksi-kwt').value.trim(),
+        toko: document.getElementById('trx-toko').value.trim(),
+        pemilik: document.getElementById('trx-pemilik').value.trim(),
+        jabatanToko: document.getElementById('trx-jabatan-toko').value.trim() || 'Pemilik Toko',
+        alamatToko: document.getElementById('trx-alamat-toko').value.trim(),
+        telpToko: document.getElementById('trx-telp-toko').value.trim(),
+        npwp: document.getElementById('trx-npwp-toko').value.trim(),
+        pjNama: document.getElementById('trx-pj-nama').value.trim() || schoolData.pjKegiatan,
+        pjPangkat: document.getElementById('trx-pj-pangkat').value.trim() || schoolData.pangkatKegiatan,
+        pjNip: document.getElementById('trx-pj-nip').value.trim() || schoolData.nipKegiatan,
+        diskon: Number(document.getElementById('trx-diskon').value) || 0,
+        ppn: Number(document.getElementById('trx-ppn').value) || 0,
+        pph: Number(document.getElementById('trx-pph').value) || 0,
+        fotoDataUrl: tempTrxFotoDataUrl,
+        items
+      };
+
+      if (existingId) {
+        transactions = transactions.map(t => (t.id === existingId ? payload : t));
+        showToast('Perubahan transaksi LPJ berhasil disimpan!');
+      } else {
+        transactions.unshift(payload);
+        showToast('Transaksi LPJ baru berhasil disimpan!');
+      }
+
+      saveToStorage(STORAGE_TRX, transactions);
+      closeTrxModal();
+      renderDashboard();
+      renderLaporan();
+    }
+
+    function deleteTransaction(id) {
+      transactions = transactions.filter(t => t.id !== id);
+      saveToStorage(STORAGE_TRX, transactions);
+      renderDashboard();
+      renderLaporan();
+      showToast('Transaksi berhasil dihapus.');
+    }
+
+    // ==========================================
+    // 6. PEMBANGUN 7 DOKUMEN CETAK SESUAI FORMAT PDF
+    // ==========================================
+    const DOC_TABS = [
+      { id: 'SEMUA', label: '★ Semua Paket (Lengkap)' },
+      { id: 'kwt', label: '1. Kwitansi' },
+      { id: 'np', label: '2. Nota Pesanan' },
+      { id: 'faktur', label: '3. Faktur Barang' },
+      { id: 'bap', label: '4. BA Pemeriksaan (L1 & L2)' },
+      { id: 'dsb', label: '5. BA Pendistribusian' },
+      { id: 'bast', label: '6. BAST (L1 & L2)' },
+      { id: 'dok', label: '7. Dokumentasi' }
+    ];
+
+    function buildKopSurat() {
+      const logoHtml = schoolData.logoDataUrl
+        ? `<img src="${schoolData.logoDataUrl}" alt="Logo" style="width:62px;height:76px;object-fit:contain;" />`
+        : `<svg viewBox="0 0 100 115" style="width:62px;height:76px;">
+            <polygon points="50,3 95,22 82,95 50,112 18,95 5,22" fill="#facc15" stroke="#1e293b" stroke-width="3" />
+            <polygon points="50,10 88,26 77,89 50,104 23,89 12,26" fill="#1d4ed8" />
+            <circle cx="50" cy="48" r="18" fill="#ffffff" />
+            <path d="M50,34 L54,44 L65,44 L56,50 L59,60 L50,54 L41,60 L44,50 L35,44 L46,44 Z" fill="#dc2626" />
+            <rect x="28" y="75" width="44" height="10" rx="2" fill="#facc15" />
+          </svg>`;
+
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:4px double #000;padding-bottom:8px;margin-bottom:12px;">
+          <div style="width:72px;display:flex;justify-content:center;flex-shrink:0;">${logoHtml}</div>
+          <div style="text-align:center;flex:1;line-height:1.25;">
+            <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">${escapeHtml(schoolData.kop1)}</div>
+            <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">${escapeHtml(schoolData.kop2)}</div>
+            <div style="font-size:14pt;font-weight:800;text-transform:uppercase;">${escapeHtml(schoolData.nama)}</div>
+            <div style="font-size:9pt;font-style:italic;margin-top:2px;">Alamat: ${escapeHtml(schoolData.alamat)}</div>
+            <div style="font-size:9pt;font-style:italic;">${escapeHtml(schoolData.kontak)}</div>
+          </div>
+          <div style="width:72px;flex-shrink:0;"></div>
+        </div>
+      `;
+    }
+
+    function buildDocKwitansi(trx) {
+      const totals = calcTrxTotals(trx);
+      const tglPesan = parseTanggalIndo(trx.tglPesan);
+      const tglKwt = parseTanggalIndo(trx.tglKwitansi || trx.tglTerima);
+      const noKwt = getNomorSurat(trx.noUrut, 'kwt');
+      const noNP = getNomorSurat(trx.noUrut, 'np');
+      const redaksi = trx.redaksiKwitansi && trx.redaksiKwitansi.trim()
+        ? escapeHtml(trx.redaksiKwitansi)
+        : `${escapeHtml(trx.uraian)}, yang dibebankan pada sub kegiatan ${escapeHtml(trx.subKegiatan)}, berdasarkan nota pesanan nomor ${escapeHtml(noNP)} Tanggal ${escapeHtml(tglPesan.lengkap)}, Dengan pemindah bukuan ke bank ${escapeHtml(trx.bank || schoolData.bank)}, Bukti dan keterangan lainnya terlampir.`;
+
+      return `
+        <div class="doc-sheet page-break">
+          ${buildKopSurat()}
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #000;padding-bottom:8px;margin-bottom:12px;font-size:10pt;">
+            <div>
+              <div><b>Tahun Anggaran :</b> ${escapeHtml(schoolData.tahun)}</div>
+              <div><b>Sumber Dana :</b> BOSP Reguler Tahun ${escapeHtml(schoolData.tahun)}</div>
+              <div><b>Komponen BOSP :</b> ${escapeHtml(trx.komponen)}</div>
+            </div>
+            <div style="border:2px solid #000;padding:4px 10px;background:#f8fafc;">
+              <div style="font-size:8.5pt;font-weight:bold;">NOMOR KWITANSI :</div>
+              <div style="font-family:monospace;font-size:10pt;font-weight:bold;">${escapeHtml(noKwt)}</div>
+            </div>
+          </div>
+
+          <div style="text-align:center;margin:14px 0;">
+            <h2 style="font-size:14pt;font-weight:bold;letter-spacing:3px;margin:0;">KWITANSI</h2>
+          </div>
+
+          <table style="width:100%;font-size:10.5pt;margin-bottom:18px;">
+            <tr style="vertical-align:top;">
+              <td style="width:150px;padding:6px 0;font-weight:bold;">Sudah Terima Dari</td>
+              <td style="width:16px;padding:6px 0;">:</td>
+              <td style="padding:6px 0;font-weight:bold;">Bendahara Dana BOSP ${escapeHtml(schoolData.nama)}</td>
+            </tr>
+            <tr style="vertical-align:top;">
+              <td style="padding:6px 0;font-weight:bold;">Uang Sejumlah</td>
+              <td style="padding:6px 0;">:</td>
+              <td style="padding:6px 0;">
+                <div style="background:#f1f5f9;border:1px solid #000;padding:7px 10px;font-weight:bold;font-style:italic;">
+                  # ${escapeHtml(formatTerbilangRupiah(totals.total))} #
+                </div>
+              </td>
+            </tr>
+            <tr style="vertical-align:top;">
+              <td style="padding:6px 0;font-weight:bold;">Untuk Pembayaran</td>
+              <td style="padding:6px 0;">:</td>
+              <td style="padding:6px 0;text-align:justify;">${redaksi}</td>
+            </tr>
+            <tr style="vertical-align:top;">
+              <td style="padding:6px 0;font-weight:bold;">Metode Pembayaran</td>
+              <td style="padding:6px 0;">:</td>
+              <td style="padding:6px 0;">${escapeHtml(trx.metode)}</td>
+            </tr>
+          </table>
+
+          <div style="margin:18px 0;">
+            <span style="display:inline-block;border:2px solid #000;background:#f1f5f9;padding:8px 20px;font-weight:bold;font-size:11.5pt;">
+              TERBILANG JUMLAH : ${formatRupiah(totals.total)}
+            </span>
+          </div>
+
+          <table style="width:100%;text-align:center;font-size:10.5pt;margin-top:20px;">
+            <tr>
+              <td style="width:50%;"></td>
+              <td style="width:50%;vertical-align:bottom;padding-bottom:24px;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglKwt.lengkap)}</div>
+                <div style="font-weight:bold;">Yang Menerima Uang / Penyedia,</div>
+                <div>${escapeHtml(trx.toko)}</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Mengetahui / Menyetujui,</div>
+                <div style="font-weight:bold;">Kepala ${escapeHtml(schoolData.nama)}</div>
+                <div style="font-size:9.5pt;">Selaku Kuasa Pengguna Anggaran</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.kepsek)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipKepsek)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Lunas Dibayar,</div>
+                <div style="font-weight:bold;">Bendahara Dana BOSP</div>
+                <div style="font-size:9.5pt;">${escapeHtml(schoolData.nama)}</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.bendahara)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBendahara)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildDocNotaPesanan(trx) {
+      const totals = calcTrxTotals(trx);
+      const tglPesan = parseTanggalIndo(trx.tglPesan);
+      const noNP = getNomorSurat(trx.noUrut, 'np');
+
+      const rows = (trx.items || []).map((it, i) => `
+        <tr>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${i + 1}</td>
+          <td style="border:1px solid #000;padding:5px;font-weight:bold;">${escapeHtml(it.nama)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${it.qty}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${escapeHtml(it.satuan)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:right;">${formatRupiah(it.harga)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">${formatRupiah(it.qty * it.harga)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="doc-sheet page-break">
+          ${buildKopSurat()}
+          <table style="width:100%;font-size:10.5pt;margin-bottom:14px;">
+            <tr style="vertical-align:top;">
+              <td style="width:65%;">
+                <div><span style="display:inline-block;width:78px;">Nomor</span>: <b>${escapeHtml(noNP)}</b></div>
+                <div><span style="display:inline-block;width:78px;">Lampiran</span>: -</div>
+                <div><span style="display:inline-block;width:78px;">Perihal</span>: <b style="text-decoration:underline;">Pesanan Barang / Jasa (Nota Pesanan)</b></div>
+              </td>
+              <td style="text-align:right;">${escapeHtml(schoolData.kota)}, ${escapeHtml(tglPesan.lengkap)}</td>
+            </tr>
+          </table>
+
+          <div style="margin-bottom:14px;font-size:10.5pt;">
+            <div>Kepada Yth.</div>
+            <div style="font-weight:bold;">Pimpinan / Direktur ${escapeHtml(trx.toko)}</div>
+            <div>di -</div>
+            <div style="padding-left:18px;font-weight:bold;">${escapeHtml(trx.alamatToko)}</div>
+            <div style="padding-left:18px;font-size:9.5pt;">Telp/HP: ${escapeHtml(trx.telpToko || '-')}</div>
+          </div>
+
+          <p style="text-align:justify;margin-bottom:12px;">
+            Dengan hormat, sehubungan dengan pelaksanaan kegiatan <b>${escapeHtml(trx.subKegiatan)}</b> (${escapeHtml(trx.komponen)}) Tahun Anggaran ${escapeHtml(schoolData.tahun)} pada ${escapeHtml(schoolData.nama)}, maka bersama ini kami memesan barang/jasa dengan rincian sebagai berikut:
+          </p>
+
+          <table style="width:100%;border:1px solid #000;font-size:10pt;margin-bottom:14px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #000;padding:6px;width:36px;">No</th>
+                <th style="border:1px solid #000;padding:6px;text-align:left;">Nama Barang / Jasa</th>
+                <th style="border:1px solid #000;padding:6px;width:58px;">Jumlah</th>
+                <th style="border:1px solid #000;padding:6px;width:68px;">Satuan</th>
+                <th style="border:1px solid #000;padding:6px;width:105px;text-align:right;">Harga Satuan</th>
+                <th style="border:1px solid #000;padding:6px;width:115px;text-align:right;">Total Harga</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+            <tfoot>
+              <tr style="background:#f1f5f9;font-weight:bold;">
+                <td colspan="5" style="border:1px solid #000;padding:6px;text-align:right;">TOTAL KESELURUHAN PESANAN</td>
+                <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRupiah(totals.total)}</td>
+              </tr>
+              <tr>
+                <td colspan="6" style="border:1px solid #000;padding:6px;font-style:italic;background:#f8fafc;">
+                  Terbilang: <b>${escapeHtml(formatTerbilangRupiah(totals.total))}</b>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="font-size:9.5pt;margin-bottom:20px;">
+            <div style="font-weight:bold;">Catatan / Ketentuan Pesanan:</div>
+            <div>1. Harap barang dikirim dalam kondisi baik dan sesuai pesanan ke ${escapeHtml(schoolData.nama)}.</div>
+            <div>2. Pembayaran akan dilakukan setelah barang diterima dan diperiksa oleh Panitia Pemeriksa Barang ${escapeHtml(schoolData.nama)}.</div>
+          </div>
+
+          <table style="width:100%;text-align:center;font-size:10pt;margin-top:24px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Menyetujui Pesanan,</div>
+                <div style="font-weight:bold;">Penyedia Barang/Jasa (${escapeHtml(trx.toko)})</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglPesan.lengkap)}</div>
+                <div style="font-weight:bold;">Kepala ${escapeHtml(schoolData.nama)}</div>
+                <div style="font-size:9pt;">Selaku Pejabat Pembuat Komitmen / Pemesan</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.kepsek)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipKepsek)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildDocFaktur(trx) {
+      const totals = calcTrxTotals(trx);
+      const tglPesan = parseTanggalIndo(trx.tglPesan);
+      const tglFaktur = parseTanggalIndo(trx.tglTerima);
+      const noNP = getNomorSurat(trx.noUrut, 'np');
+      const noFaktur = getNomorSurat(trx.noUrut, 'faktur');
+
+      const rows = (trx.items || []).map((it, i) => `
+        <tr>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${i + 1}</td>
+          <td style="border:1px solid #000;padding:5px;font-weight:bold;">${escapeHtml(it.nama)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${it.qty}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${escapeHtml(it.satuan)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:right;">${formatRupiah(it.harga)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">${formatRupiah(it.qty * it.harga)}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="doc-sheet page-break">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #000;padding-bottom:10px;margin-bottom:14px;">
+            <div>
+              <div style="font-size:14pt;font-weight:800;text-transform:uppercase;">${escapeHtml(trx.toko)}</div>
+              <div style="font-size:10pt;">${escapeHtml(trx.alamatToko)}</div>
+              <div style="font-size:9.5pt;">Telp/HP: ${escapeHtml(trx.telpToko || '-')} | NPWP: ${escapeHtml(trx.npwp || '-')}</div>
+            </div>
+            <div style="border:2px solid #000;padding:8px 12px;text-align:right;background:#f8fafc;">
+              <div style="font-size:12pt;font-weight:800;letter-spacing:1px;">FAKTUR BARANG / INVOICE</div>
+              <div style="font-size:9.5pt;font-family:monospace;font-weight:bold;">No. Faktur: ${escapeHtml(noFaktur)}</div>
+              <div style="font-size:9.5pt;">Tanggal: ${escapeHtml(tglFaktur.lengkap)}</div>
+            </div>
+          </div>
+
+          <table style="width:100%;border:1px solid #000;background:#f8fafc;font-size:9.5pt;margin-bottom:14px;">
+            <tr>
+              <td style="width:50%;padding:8px;vertical-align:top;border-right:1px solid #000;">
+                <div style="font-weight:bold;text-decoration:underline;margin-bottom:3px;">KEPADA PEMBELI / PEMESAN :</div>
+                <div style="font-weight:bold;font-size:10.5pt;">${escapeHtml(schoolData.nama)}</div>
+                <div>${escapeHtml(schoolData.alamat)}</div>
+                <div>NPSN: ${escapeHtml(schoolData.npsn)}</div>
+              </td>
+              <td style="width:50%;padding:8px;vertical-align:top;">
+                <div style="font-weight:bold;text-decoration:underline;margin-bottom:3px;">REFERENSI PESANAN :</div>
+                <div><b>No. Nota Pesanan :</b> ${escapeHtml(noNP)}</div>
+                <div><b>Tgl. Pesanan :</b> ${escapeHtml(tglPesan.lengkap)}</div>
+                <div><b>Metode Bayar :</b> ${escapeHtml(trx.metode)}</div>
+              </td>
+            </tr>
+          </table>
+
+          <table style="width:100%;border:1px solid #000;font-size:10pt;margin-bottom:16px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #000;padding:6px;width:36px;">No</th>
+                <th style="border:1px solid #000;padding:6px;text-align:left;">Nama Barang</th>
+                <th style="border:1px solid #000;padding:6px;width:54px;">Qty</th>
+                <th style="border:1px solid #000;padding:6px;width:66px;">Satuan</th>
+                <th style="border:1px solid #000;padding:6px;width:105px;text-align:right;">Harga Satuan</th>
+                <th style="border:1px solid #000;padding:6px;width:115px;text-align:right;">Subtotal</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5" style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">Subtotal Harga Barang</td>
+                <td style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">${formatRupiah(totals.subtotal)}</td>
+              </tr>
+              <tr>
+                <td colspan="5" style="border:1px solid #000;padding:5px;text-align:right;">Potongan Harga / Diskon</td>
+                <td style="border:1px solid #000;padding:5px;text-align:right;">${formatRupiah(totals.diskon)}</td>
+              </tr>
+              <tr>
+                <td colspan="5" style="border:1px solid #000;padding:5px;text-align:right;">Pajak (PPN)</td>
+                <td style="border:1px solid #000;padding:5px;text-align:right;">${formatRupiah(totals.ppn)}</td>
+              </tr>
+              <tr style="background:#f1f5f9;font-weight:800;font-size:10.5pt;">
+                <td colspan="5" style="border:1px solid #000;padding:6px;text-align:right;">TOTAL TAGIHAN FAKTUR</td>
+                <td style="border:1px solid #000;padding:6px;text-align:right;">${formatRupiah(totals.total)}</td>
+              </tr>
+              <tr>
+                <td colspan="6" style="border:1px solid #000;padding:6px;font-style:italic;">
+                  Terbilang: <b># ${escapeHtml(formatTerbilangRupiah(totals.total))} #</b>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <table style="width:100%;text-align:center;font-size:10pt;margin-top:26px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Diterima Oleh,</div>
+                <div style="font-weight:bold;">Pengurus / Penerima Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglFaktur.lengkap)}</div>
+                <div style="font-weight:bold;">Hormat Kami, Penyedia</div>
+                <div>${escapeHtml(trx.toko)}</div>
+                <div style="height:64px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildDocBAP(trx) {
+      const totals = calcTrxTotals(trx);
+      const tglTerima = parseTanggalIndo(trx.tglTerima);
+      const tglPesan = parseTanggalIndo(trx.tglPesan);
+      const noBAP = getNomorSurat(trx.noUrut, 'bap');
+      const noNP = getNomorSurat(trx.noUrut, 'np');
+      const namaBarangBersih = (schoolData.pjBarang || '').replace(/,?\s*S\.Pd\.?/i, '').toUpperCase();
+
+      const rowsLamp = (trx.items || []).map((it, idx) => `
+        <tr>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;">${idx + 1}</td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">${escapeHtml(it.nama)}</td>
+          ${idx === 0 ? `<td rowspan="${trx.items.length}" style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;vertical-align:middle;word-break:break-all;">${escapeHtml(noNP)}</td>` : ''}
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">
+            <div style="display:flex;justify-content:space-between;"><b>${it.qty}</b><span>${escapeHtml(it.satuan)}</span></div>
+          </td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:right;">${formatAngka(it.harga)}</td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:right;">${formatAngka(it.qty * it.harga)}</td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;font-weight:bold;">&#10003;</td>
+        </tr>
+      `).join('');
+
+      const lembar1 = `
+        <div class="doc-sheet doc-georgia page-break">
+          ${buildKopSurat()}
+          <div style="text-align:center;margin:10px 0 12px 0;">
+            <div style="display:inline-block;background:#e6b8b7;border:1px solid #d99694;padding:3px 16px;">
+              <h2 style="margin:0;font-weight:bold;text-transform:uppercase;">BERITA ACARA PEMERIKSAAN BARANG</h2>
+            </div>
+            <div style="margin-top:4px;">Nomor : ${escapeHtml(noBAP)}</div>
+          </div>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Pada hari ini <b>${escapeHtml(tglTerima.hari)}</b> Tanggal <b>${escapeHtml(terbilang(tglTerima.tgl))}</b> Bulan <b>${escapeHtml(tglTerima.bulan)}</b> Tahun <b>${escapeHtml(terbilang(tglTerima.tahun))}</b> Kami yang bertanda tangan di bawah ini :
+          </p>
+
+          <table style="width:100%;margin-bottom:8px;margin-left:10px;">
+            <tr><td style="width:22px;">1.</td><td style="width:95px;">Nama</td><td style="width:14px;">:</td><td style="font-weight:bold;">${escapeHtml(namaBarangBersih)}</td></tr>
+            <tr><td></td><td>Pangkat</td><td>:</td><td>${escapeHtml(schoolData.pangkatBarang || 'IX')}</td></tr>
+            <tr><td></td><td>NIP.</td><td>:</td><td>${escapeHtml(schoolData.nipBarang)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td>Pengurus Barang</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:6px;">selanjutnya disebut <b>PIHAK PERTAMA</b></td></tr>
+            <tr><td>2.</td><td>N a m a</td><td>:</td><td style="font-weight:bold;">${escapeHtml(trx.pemilik)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td style="text-transform:uppercase;">${escapeHtml(trx.toko)}</td></tr>
+            <tr><td></td><td>NPWP</td><td>:</td><td>${escapeHtml(trx.npwp || '-')}</td></tr>
+            <tr><td></td><td>Alamat</td><td>:</td><td style="text-transform:uppercase;">${escapeHtml(trx.alamatToko)}</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:4px;">selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr>
+          </table>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Berdasarkan Surat Keputusan Kepala ${escapeHtml(schoolData.nama)} tanggal ${escapeHtml(schoolData.tglSkBarang)} Nomor : ${escapeHtml(schoolData.skBarang)} selaku pengurus barang, Telah memeriksa barang dengan teliti sebagaimana daftar terlampir yang diserahkan oleh <b style="text-transform:uppercase;">${escapeHtml(trx.toko)}</b> Selaku Penyedia Barang berdasarkan Surat Pesanan nomor : ${escapeHtml(noNP)} pada Tanggal ${escapeHtml(tglPesan.tgl)} Bulan ${escapeHtml(tglPesan.bulan)} Tahun ${escapeHtml(tglPesan.tahun)} Dengan Kesimpulan Sebagai Berikut :
+          </p>
+
+          <div style="padding-left:36px;margin-bottom:8px;">
+            <div>a. &nbsp; Terdapat baik dan cukup sesuai surat Pesanan / SPK / Pengantar</div>
+            <div style="text-decoration:line-through;color:#475569;">b. &nbsp; Kurang Baik / Tidak Baik / Tidak Ada.</div>
+          </div>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Barang yang terdapat baik, kami beri tanda (&#10003;) yang selanjutnya akan diserahkan oleh Rekanan kepada Pengurus Barang, sedang yang tidak baik, kurang baik diberi tanda (X).
+          </p>
+          <p style="text-align:justify;margin-bottom:14px;padding-left:10px;">
+            Demikian Berita Acara ini dibuat untuk dipergunakan sebagaimana mestinya.
+          </p>
+
+          <table style="width:100%;text-align:center;margin-top:16px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Penyedia Barang / Rekanan</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div>Penerima Barang,</div>
+                <div>Pengurus Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const lembar2 = `
+        <div class="doc-sheet doc-georgia page-break">
+          <div style="text-align:center;margin-bottom:14px;">
+            <h2 style="margin:0;font-weight:bold;text-transform:uppercase;">LAMPIRAN BERITA ACARA PEMERIKSAAN BARANG</h2>
+            <div style="margin-top:3px;">Nomor : ${escapeHtml(noBAP)}</div>
+          </div>
+
+          <table style="width:100%;border:1px solid #000;margin-bottom:16px;">
+            <thead>
+              <tr style="background:#d8e4bc;font-weight:bold;text-align:center;">
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:36px;">NO.</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;">Jenis Barang Yang Dibeli</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:115px;">Nomor Surat Pesanan</th>
+                <th colspan="3" style="border:1px solid #000;padding:5px;">JUMLAH</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:42px;">KET.</th>
+              </tr>
+              <tr style="background:#d8e4bc;font-weight:bold;text-align:center;">
+                <th style="border:1px solid #000;padding:5px;width:84px;">Banyaknya Barang</th>
+                <th style="border:1px solid #000;padding:5px;width:92px;">Harga Satuan</th>
+                <th style="border:1px solid #000;padding:5px;width:102px;">Jumlah Harga</th>
+              </tr>
+              <tr style="background:#ebf1de;font-style:italic;text-align:center;font-weight:bold;">
+                <td style="border:1px solid #000;padding:2px;">1</td>
+                <td style="border:1px solid #000;padding:2px;">2</td>
+                <td style="border:1px solid #000;padding:2px;">3</td>
+                <td style="border:1px solid #000;padding:2px;">4</td>
+                <td style="border:1px solid #000;padding:2px;">5</td>
+                <td style="border:1px solid #000;padding:2px;">6</td>
+                <td style="border:1px solid #000;padding:2px;">7</td>
+              </tr>
+            </thead>
+            <tbody>${rowsLamp}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">JUMLAH</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;font-weight:bold;"><span>Rp</span><span>${formatAngka(totals.subtotal)}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">PPN 11 % = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${totals.ppn > 0 ? formatAngka(totals.ppn) : '-'}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">PPh 22 = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${totals.pph > 0 ? formatAngka(totals.pph) : '-'}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="font-weight:bold;">
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">TOTAL = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${formatAngka(totals.total)}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="2" style="border:1px solid #000;padding:6px;">Dengan huruf</td>
+                <td colspan="5" style="border:1px solid #000;padding:6px;font-weight:bold;font-style:italic;">${escapeHtml(formatTerbilangRupiah(totals.total))}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <table style="width:100%;text-align:center;margin-top:22px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Penyedia Barang / Rekanan</div>
+                <div style="height:58px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div>Penerima Barang,</div>
+                <div>Pengurus Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:58px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      return lembar1 + lembar2;
+    }
+
+    function buildDocDistribusi(trx) {
+      const tglTerima = parseTanggalIndo(trx.tglTerima);
+      const noDSB = getNomorSurat(trx.noUrut, 'dsb');
+      const noBAST = getNomorSurat(trx.noUrut, 'bast');
+
+      const rows = (trx.items || []).map((it, idx) => `
+        <tr>
+          <td style="border:1px solid #000;padding:5px;text-align:center;">${idx + 1}</td>
+          <td style="border:1px solid #000;padding:5px;">${escapeHtml(it.nama)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;width:48px;">${it.qty}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;width:64px;">${escapeHtml(it.satuan)}</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;width:54px;"></td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;width:54px;font-weight:bold;">&#10003;</td>
+          <td style="border:1px solid #000;padding:5px;text-align:center;width:54px;"></td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="doc-sheet doc-georgia page-break">
+          ${buildKopSurat()}
+          <div style="text-align:center;margin:10px 0 12px 0;">
+            <div style="display:inline-block;background:#e6b8b7;border:1px solid #d99694;padding:3px 16px;">
+              <h2 style="margin:0;font-weight:bold;text-transform:uppercase;">BERITA ACARA PENDISTRIBUSIAN BARANG</h2>
+            </div>
+            <div style="margin-top:4px;">Nomor : ${escapeHtml(noDSB)}</div>
+          </div>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Pada hari ini <b>${escapeHtml(tglTerima.hari)}</b> Tanggal <b>${escapeHtml(terbilang(tglTerima.tgl))}</b> Bulan <b>${escapeHtml(tglTerima.bulan)}</b> Tahun <b>${escapeHtml(terbilang(tglTerima.tahun))}</b> Kami yang bertanda tangan di Bawah ini :
+          </p>
+
+          <table style="width:100%;margin-bottom:8px;margin-left:10px;">
+            <tr><td style="width:22px;">1.</td><td style="width:95px;">Nama</td><td style="width:14px;">:</td><td style="font-weight:bold;">${escapeHtml(schoolData.pjBarang)}</td></tr>
+            <tr><td></td><td>Pangkat</td><td>:</td><td>${escapeHtml(schoolData.pangkatBarang || 'IX')}</td></tr>
+            <tr><td></td><td>NIP.</td><td>:</td><td>${escapeHtml(schoolData.nipBarang)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td>Pengurus Barang</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:6px;">selanjutnya disebut PIHAK PERTAMA</td></tr>
+
+            <tr><td>2.</td><td>Nama</td><td>:</td><td style="font-weight:bold;text-transform:uppercase;">${escapeHtml(trx.pjNama || schoolData.pjKegiatan)}</td></tr>
+            <tr><td></td><td>Pangkat</td><td>:</td><td>${escapeHtml(trx.pjPangkat || schoolData.pangkatKegiatan || 'IX')}</td></tr>
+            <tr><td></td><td>NIP.</td><td>:</td><td>${escapeHtml(trx.pjNip || schoolData.nipKegiatan)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td>Penanggung Jawab Kegiatan</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:6px;">selanjutnya yang menerima disebut PIHAK KEDUA.</td></tr>
+          </table>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Berdasarkan SK Kepala ${escapeHtml(schoolData.nama)} tanggal ${escapeHtml(schoolData.tglSkBarang)} Nomor : ${escapeHtml(schoolData.skBarang)} selaku pengurus barang, Telah menyerahkan barang dari <b style="text-transform:uppercase;">${escapeHtml(trx.toko)}</b> Sesuai dengan Berita Acara Penerimaan Barang nomor : ${escapeHtml(noBAST)} Tanggal ${escapeHtml(tglTerima.tgl)} Bulan ${escapeHtml(tglTerima.bulan)} Tahun ${escapeHtml(tglTerima.tahun)} Dengan Keadaan Sebagai Berikut :
+          </p>
+
+          <table style="width:100%;border:1px solid #000;margin-bottom:10px;">
+            <thead>
+              <tr style="background:#d8e4bc;font-weight:bold;text-align:center;">
+                <th style="border:1px solid #000;padding:5px;width:36px;">No</th>
+                <th style="border:1px solid #000;padding:5px;">Jenis Barang Yang Dibeli</th>
+                <th colspan="2" style="border:1px solid #000;padding:5px;">Banyaknya Barang</th>
+                <th style="border:1px solid #000;padding:5px;">Kurang</th>
+                <th style="border:1px solid #000;padding:5px;">Cukup</th>
+                <th style="border:1px solid #000;padding:5px;">Ket</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+
+          <p style="text-align:justify;margin-bottom:14px;padding-left:10px;">
+            Demikian Surat Berita Pendistribusian ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana seharusnya.
+          </p>
+
+          <table style="width:100%;text-align:center;margin-top:16px;">
+            <tr>
+              <td style="width:33.3%;vertical-align:bottom;">
+                <div>Yang Menyerahkan</div>
+                <div>Pengurus Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+              <td style="width:33.3%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div>Penanggungjawab Kegiatan,</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pjNama || schoolData.pjKegiatan)}</div>
+                <div>NIP. ${escapeHtml(trx.pjNip || schoolData.nipKegiatan)}</div>
+              </td>
+              <td style="width:33.3%;vertical-align:bottom;">
+                <div>Mengetahui,</div>
+                <div>Penanggung Jawab Dana BOSP</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.kepsek)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipKepsek)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildDocBAST(trx) {
+      const totals = calcTrxTotals(trx);
+      const tglTerima = parseTanggalIndo(trx.tglTerima);
+      const noBAST = getNomorSurat(trx.noUrut, 'bast');
+      const noBAP = getNomorSurat(trx.noUrut, 'bap');
+      const noNP = getNomorSurat(trx.noUrut, 'np');
+      const namaBarangBersih = (schoolData.pjBarang || '').replace(/,?\s*S\.Pd\.?/i, '').toUpperCase();
+
+      const rowsLamp = (trx.items || []).map((it, idx) => `
+        <tr>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;">${idx + 1}</td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">${escapeHtml(it.nama)}</td>
+          ${idx === 0 ? `<td rowspan="${trx.items.length}" style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;vertical-align:middle;word-break:break-all;">${escapeHtml(noNP)}</td>` : ''}
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">
+            <div style="display:flex;justify-content:space-between;"><b>${it.qty}</b><span>${escapeHtml(it.satuan)}</span></div>
+          </td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">
+            <div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${formatAngka(it.harga)}</span></div>
+          </td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;">
+            <div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${formatAngka(it.qty * it.harga)}</span></div>
+          </td>
+          <td style="border-left:1px solid #000;border-right:1px solid #000;padding:5px;text-align:center;font-weight:bold;">&#10003;</td>
+        </tr>
+      `).join('');
+
+      const lembar1 = `
+        <div class="doc-sheet doc-georgia page-break">
+          ${buildKopSurat()}
+          <div style="text-align:center;margin:10px 0 12px 0;">
+            <div style="display:inline-block;background:#e6b8b7;border:1px solid #d99694;padding:3px 16px;">
+              <h2 style="margin:0;font-weight:bold;text-transform:uppercase;">BERITA ACARA SERAH TERIMA BARANG</h2>
+            </div>
+            <div style="margin-top:4px;">Nomor : ${escapeHtml(noBAST)}</div>
+          </div>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Pada hari ini <b>${escapeHtml(tglTerima.hari)}</b> Tanggal <b>${escapeHtml(terbilang(tglTerima.tgl))}</b> Bulan <b>${escapeHtml(tglTerima.bulan)}</b> Tahun <b>${escapeHtml(terbilang(tglTerima.tahun))}</b> Kami yang bertanda tangan di bawah ini :
+          </p>
+
+          <table style="width:100%;margin-bottom:8px;margin-left:10px;">
+            <tr><td style="width:22px;">1.</td><td style="width:95px;">Nama</td><td style="width:14px;">:</td><td style="font-weight:bold;">${escapeHtml(namaBarangBersih)}</td></tr>
+            <tr><td></td><td>Pangkat</td><td>:</td><td>${escapeHtml(schoolData.pangkatBarang || 'IX')}</td></tr>
+            <tr><td></td><td>NIP.</td><td>:</td><td>${escapeHtml(schoolData.nipBarang)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td>Pengurus Barang</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:6px;">selanjutnya disebut <b>PIHAK PERTAMA</b></td></tr>
+            <tr><td>2.</td><td>N a m a</td><td>:</td><td style="font-weight:bold;">${escapeHtml(trx.pemilik)}</td></tr>
+            <tr><td></td><td>Jabatan</td><td>:</td><td style="text-transform:uppercase;">${escapeHtml(trx.toko)}</td></tr>
+            <tr><td></td><td>NPWP</td><td>:</td><td>${escapeHtml(trx.npwp || '-')}</td></tr>
+            <tr><td></td><td>Alamat</td><td>:</td><td style="text-transform:uppercase;">${escapeHtml(trx.alamatToko)}</td></tr>
+            <tr><td></td><td colspan="3" style="padding-bottom:4px;">selanjutnya disebut <b>PIHAK KEDUA</b>.</td></tr>
+          </table>
+
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Berdasarkan SK Kepala ${escapeHtml(schoolData.nama)} tanggal ${escapeHtml(schoolData.tglSkBarang)} Nomor : ${escapeHtml(schoolData.skBarang)} selaku pengurus barang, Telah menerima barang sesuai dengan Berita Acara Pemeriksaan Barang nomor : ${escapeHtml(noBAP)} pada Tanggal ${escapeHtml(tglTerima.tgl)} Bulan ${escapeHtml(tglTerima.bulan)} Tahun ${escapeHtml(tglTerima.tahun)} Dengan Kesimpulan Sebagai Berikut :
+          </p>
+          <p style="text-align:justify;margin-bottom:8px;padding-left:10px;">
+            Barang yang terdapat baik, kami beri tanda (&#10003;) yang selanjutnya akan diserahkan oleh Rekanan kepada Pengurus Barang, sedang yang tidak baik, kurang baik diberi tanda (X).
+          </p>
+          <p style="text-align:justify;margin-bottom:14px;padding-left:10px;">
+            Demikian Berita Acara Penerimaan Barang ini dibuat untuk dipergunakan sebagaimana mestinya.
+          </p>
+
+          <table style="width:100%;text-align:center;margin-top:16px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Pihak Kedua,</div>
+                <div>Penyedia Barang / Rekanan</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div>Pihak Pertama,</div>
+                <div>Pengurus Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:56px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const lembar2 = `
+        <div class="doc-sheet doc-georgia page-break">
+          <div style="text-align:center;margin-bottom:14px;">
+            <h2 style="margin:0;font-weight:bold;text-transform:uppercase;">BERITA ACARA SERAH TERIMA BARANG</h2>
+            <div style="margin-top:3px;">Nomor : ${escapeHtml(noBAST)}</div>
+          </div>
+
+          <table style="width:100%;border:1px solid #000;margin-bottom:16px;">
+            <thead>
+              <tr style="background:#d8e4bc;font-weight:bold;text-align:center;">
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:36px;">NO.</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;">Jenis Barang Yang Dibeli</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:115px;">Nomor Surat Pesanan</th>
+                <th colspan="3" style="border:1px solid #000;padding:5px;">JUMLAH</th>
+                <th rowspan="2" style="border:1px solid #000;padding:5px;width:42px;">KET.</th>
+              </tr>
+              <tr style="background:#d8e4bc;font-weight:bold;text-align:center;">
+                <th style="border:1px solid #000;padding:5px;width:84px;">Banyak Barang</th>
+                <th style="border:1px solid #000;padding:5px;width:96px;">Harga Satuan</th>
+                <th style="border:1px solid #000;padding:5px;width:104px;">Jumlah Harga</th>
+              </tr>
+              <tr style="background:#ebf1de;font-style:italic;text-align:center;font-weight:bold;">
+                <td style="border:1px solid #000;padding:2px;">1</td>
+                <td style="border:1px solid #000;padding:2px;">2</td>
+                <td style="border:1px solid #000;padding:2px;">3</td>
+                <td style="border:1px solid #000;padding:2px;">4</td>
+                <td style="border:1px solid #000;padding:2px;">5</td>
+                <td style="border:1px solid #000;padding:2px;">6</td>
+                <td style="border:1px solid #000;padding:2px;">7</td>
+              </tr>
+            </thead>
+            <tbody>${rowsLamp}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;font-weight:bold;">JUMLAH</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;font-weight:bold;"><span>Rp</span><span>${formatAngka(totals.subtotal)}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">PPN 11 % = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${totals.ppn > 0 ? formatAngka(totals.ppn) : '-'}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">PPh 22 = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${totals.pph > 0 ? formatAngka(totals.pph) : '-'}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="font-weight:bold;">
+                <td colspan="3" style="border:1px solid #000;padding:5px;text-align:right;">TOTAL = RP.</td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;background:#d9d9d9;"></td>
+                <td style="border:1px solid #000;padding:5px;"><div style="display:flex;justify-content:space-between;"><span>Rp</span><span>${formatAngka(totals.total)}</span></div></td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr>
+                <td colspan="2" style="border:1px solid #000;padding:6px;">dengan huruf</td>
+                <td colspan="5" style="border:1px solid #000;padding:6px;font-weight:bold;font-style:italic;">${escapeHtml(formatTerbilangRupiah(totals.total))}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <table style="width:100%;text-align:center;margin-top:22px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Pihak Kedua,</div>
+                <div>Penyedia Barang / Rekanan</div>
+                <div style="height:58px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;text-transform:uppercase;">${escapeHtml(trx.pemilik)}</div>
+                <div>${escapeHtml(trx.jabatanToko)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div>Pihak Pertama,</div>
+                <div>Pengurus Barang ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:58px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.pjBarang)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBarang)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      return lembar1 + lembar2;
+    }
+
+    function buildDocDokumentasi(trx) {
+      const tglTerima = parseTanggalIndo(trx.tglTerima);
+      const noKwt = getNomorSurat(trx.noUrut, 'kwt');
+      const fotoBlock = trx.fotoDataUrl
+        ? `<img src="${trx.fotoDataUrl}" alt="Foto Barang" style="max-width:100%;max-height:320px;object-fit:contain;margin:0 auto;display:block;" />`
+        : `<div style="height:240px;background:#1e3a8a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;padding:16px;text-align:center;">
+            <div style="font-family:sans-serif;font-weight:bold;font-size:11pt;background:rgba(0,0,0,0.3);padding:4px 12px;border-radius:4px;margin-bottom:8px;">FOTO BARANG</div>
+            <div style="font-family:sans-serif;font-size:10pt;">Dokumentasi Fisik Barang Belanja BOSP</div>
+          </div>`;
+
+      return `
+        <div class="doc-sheet">
+          ${buildKopSurat()}
+          <div style="text-align:center;margin:14px 0 18px 0;">
+            <h2 style="font-size:12pt;font-weight:bold;text-decoration:underline;text-transform:uppercase;margin:0;">LAPORAN DOKUMENTASI KEGIATAN DAN PEMBELIAN BARANG DANA BOSP</h2>
+            <div style="font-weight:bold;margin-top:4px;">Nomor Transaksi: ${escapeHtml(noKwt)} | Tahun Anggaran ${escapeHtml(schoolData.tahun)}</div>
+          </div>
+
+          <div style="border:2px solid #000;padding:10px;margin-bottom:24px;">
+            ${fotoBlock}
+          </div>
+
+          <table style="width:100%;text-align:center;font-size:10.5pt;margin-top:24px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Mengetahui,</div>
+                <div style="font-weight:bold;">Kepala ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.kepsek)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipKepsek)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglTerima.lengkap)}</div>
+                <div style="font-weight:bold;">Bendahara Dana BOSP</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.bendahara)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBendahara)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function buildDocumentByType(trx, docType) {
+      if (!trx) return '<div class="p-8 text-center text-slate-500 text-xs">Tidak ada transaksi yang dipilih.</div>';
+      switch (docType) {
+        case 'kwt': return buildDocKwitansi(trx);
+        case 'np': return buildDocNotaPesanan(trx);
+        case 'faktur': return buildDocFaktur(trx);
+        case 'bap': return buildDocBAP(trx);
+        case 'dsb': return buildDocDistribusi(trx);
+        case 'bast': return buildDocBAST(trx);
+        case 'dok': return buildDocDokumentasi(trx);
+        case 'SEMUA':
+        default:
+          return buildDocKwitansi(trx) + buildDocNotaPesanan(trx) + buildDocFaktur(trx) + buildDocBAP(trx) + buildDocDistribusi(trx) + buildDocBAST(trx) + buildDocDokumentasi(trx);
+      }
+    }
+
+    // ==========================================
+    // 7. MODAL CETAK & GENERATOR PAKET SPJ
+    // ==========================================
+    function openPrintModal(trxId, docType = 'SEMUA') {
+      currentPrintTrxId = trxId;
+      currentPrintDoc = docType;
+      renderPrintModal();
+      const modal = document.getElementById('print-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrintModal() {
+      const modal = document.getElementById('print-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderPrintModal() {
+      const trx = transactions.find(t => t.id === currentPrintTrxId);
+      const tabsEl = document.getElementById('print-doc-tabs');
+      tabsEl.innerHTML = DOC_TABS.map(tab => `
+        <button type="button" onclick="selectPrintDocTab('${tab.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${currentPrintDoc === tab.id ? 'bg-orange-500 text-white shadow' : 'bg-orange-900/80 text-orange-100 hover:bg-orange-800'}">
+          ${tab.label}
+        </button>
+      `).join('');
+      document.getElementById('print-area').innerHTML = buildDocumentByType(trx, currentPrintDoc);
+    }
+
+    function selectPrintDocTab(docType) {
+      currentPrintDoc = docType;
+      renderPrintModal();
+    }
+
+    function renderGeneratorPage() {
+      const select = document.getElementById('gen-trx-select');
+      if (transactions.length === 0) {
+        select.innerHTML = '<option value="">Belum ada transaksi</option>';
+        document.getElementById('gen-doc-tabs').innerHTML = '';
+        document.getElementById('gen-preview-area').innerHTML = '<div class="p-8 text-center text-xs text-slate-500">Tambahkan transaksi terlebih dahulu.</div>';
+        return;
+      }
+
+      const prevVal = select.value;
+      select.innerHTML = transactions.map(t => `<option value="${t.id}">${escapeHtml(getNomorSurat(t.noUrut, 'kwt') || t.noUrut)} — ${escapeHtml(t.toko)}</option>`).join('');
+      if (prevVal && transactions.some(t => t.id === prevVal)) select.value = prevVal;
+
+      document.getElementById('gen-doc-tabs').innerHTML = DOC_TABS.map(tab => `
+        <button type="button" onclick="selectGenDocTab('${tab.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${currentGenDoc === tab.id ? 'bg-orange-600 text-white shadow' : 'bg-orange-50 text-orange-900 hover:bg-orange-100'}">
+          ${tab.label}
+        </button>
+      `).join('');
+
+      renderGeneratorPreview();
+    }
+
+    function selectGenDocTab(docType) {
+      currentGenDoc = docType;
+      renderGeneratorPage();
+    }
+
+    function renderGeneratorPreview() {
+      const trxId = document.getElementById('gen-trx-select').value;
+      const trx = transactions.find(t => t.id === trxId) || transactions[0];
+      document.getElementById('gen-preview-area').innerHTML = buildDocumentByType(trx, currentGenDoc);
+    }
+
+    function printFromGenerator() {
+      executePrintArea('gen-preview-area');
+    }
+
+    function executePrintArea(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const win = window.open('', '_blank', 'width=960,height=1050');
+      if (!win) {
+        showToast('Pop-up diblokir browser. Izinkan pop-up untuk mencetak / menyimpan PDF.', 'error');
+        return;
+      }
+      win.document.open();
+      win.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cetak Dokumen LPJ BOSP - ${escapeHtml(schoolData.nama)}</title>
+  <style>
+    @page {
+      size: 215mm 330mm portrait;
+      margin: 12mm 14mm;
+      @top-left { content: none; }
+      @top-right { content: none; }
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .doc-sheet {
+      background: #ffffff;
+      color: #000000;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 11pt;
+      line-height: 1.4;
+    }
+    .doc-georgia,
+    .doc-georgia table,
+    .doc-georgia td,
+    .doc-georgia th,
+    .doc-georgia p,
+    .doc-georgia h2 {
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 10.2pt !important;
+      line-height: 1.35 !important;
+    }
+    .doc-sheet table {
+      border-collapse: collapse;
+    }
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+  </style>
+</head>
+<body>
+  ${el.innerHTML}
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.focus();
+        window.print();
+      }, 450);
+    };
+  <\/script>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    // ==========================================
+    // 8. ANGGARAN RKAS BOSP
+    // ==========================================
+    function renderBudget() {
+      document.getElementById('bud-pagu').value = Number(budgetData.pagu) || 0;
+      document.getElementById('bud-tahap1').value = Number(budgetData.tahap1) || 0;
+      document.getElementById('bud-tahap2').value = Number(budgetData.tahap2) || 0;
+    }
+
+    function saveBudget(event) {
+      event.preventDefault();
+      budgetData = {
+        pagu: Number(document.getElementById('bud-pagu').value) || 0,
+        tahap1: Number(document.getElementById('bud-tahap1').value) || 0,
+        tahap2: Number(document.getElementById('bud-tahap2').value) || 0
+      };
+      saveToStorage(STORAGE_BUDGET, budgetData);
+      renderDashboard();
+      renderLaporan();
+      showToast('Data anggaran RKAS BOSP berhasil disimpan!');
+    }
+
+    // ==========================================
+    // 9. LAPORAN & REKAPITULASI (7 KOLOM + PDF + CSV)
+    // ==========================================
+    function getRekapRows() {
+      const sorted = [...transactions].sort((a, b) => {
+        const da = new Date(a.tglKwitansi || a.tglTerima || 0).getTime();
+        const db = new Date(b.tglKwitansi || b.tglTerima || 0).getTime();
+        return da - db;
+      });
+      let sisa = Number(budgetData.pagu) || 0;
+      return sorted.map((t, idx) => {
+        const totals = calcTrxTotals(t);
+        sisa -= totals.total;
+        const rincianItems = (t.items || []).map(i => `${i.nama} (${i.qty} ${i.satuan})`).join(', ');
+        const uraianLengkap = rincianItems ? `${t.uraian} — Rincian: ${rincianItems}` : t.uraian;
+        const namaPenerima = t.pemilik ? `${t.pemilik} (${t.toko})` : t.toko;
+        return {
+          no: idx + 1,
+          tglKwitansi: parseTanggalIndo(t.tglKwitansi || t.tglTerima).lengkap,
+          noKwitansi: getNomorSurat(t.noUrut, 'kwt') || `No. ${t.noUrut}`,
+          uraianLengkap,
+          namaPenerima,
+          jumlahBelanja: totals.total,
+          sisaAnggaran: sisa
+        };
+      });
+    }
+
+    function renderLaporan() {
+      const pagu = Number(budgetData.pagu) || 0;
+      const rows = getRekapRows();
+      const totalBelanja = rows.reduce((s, r) => s + r.jumlahBelanja, 0);
+      const sisaAkhir = pagu - totalBelanja;
+
+      const tbody = document.getElementById('laporan-table-body');
+      let bodyHtml = `
+        <tr class="bg-amber-50/70 font-bold text-slate-800">
+          <td colspan="6" class="p-3 text-right">Saldo Awal (Total Pagu Anggaran BOSP Tahun ${escapeHtml(schoolData.tahun)})</td>
+          <td class="p-3 text-right text-blue-800 whitespace-nowrap">${formatRupiah(pagu)}</td>
+        </tr>
+      `;
+
+      if (rows.length === 0) {
+        bodyHtml += '<tr><td colspan="7" class="p-8 text-center text-slate-500">Belum ada transaksi tercatat.</td></tr>';
+      } else {
+        bodyHtml += rows.map(r => `
+          <tr class="hover:bg-orange-50/50">
+            <td class="p-3 text-center font-bold text-slate-600">${r.no}</td>
+            <td class="p-3 whitespace-nowrap">${escapeHtml(r.tglKwitansi)}</td>
+            <td class="p-3 font-mono font-bold text-orange-950 whitespace-nowrap">${escapeHtml(r.noKwitansi)}</td>
+            <td class="p-3">${escapeHtml(r.uraianLengkap)}</td>
+            <td class="p-3 font-semibold text-slate-800">${escapeHtml(r.namaPenerima)}</td>
+            <td class="p-3 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatRupiah(r.jumlahBelanja)}</td>
+            <td class="p-3 text-right font-extrabold text-slate-900 whitespace-nowrap">${formatRupiah(r.sisaAnggaran)}</td>
+          </tr>
+        `).join('');
+      }
+      tbody.innerHTML = bodyHtml;
+
+      document.getElementById('laporan-table-foot').innerHTML = `
+        <tr class="bg-orange-100/80 font-extrabold text-slate-900">
+          <td colspan="5" class="p-3.5 text-right">TOTAL BELANJA &amp; SISA ANGGARAN AKHIR</td>
+          <td class="p-3.5 text-right text-emerald-800 whitespace-nowrap">${formatRupiah(totalBelanja)}</td>
+          <td class="p-3.5 text-right text-orange-950 whitespace-nowrap">${formatRupiah(sisaAkhir)}</td>
+        </tr>
+      `;
+    }
+
+    function openLaporanPDFModal() {
+      const pagu = Number(budgetData.pagu) || 0;
+      const rows = getRekapRows();
+      const totalBelanja = rows.reduce((s, r) => s + r.jumlahBelanja, 0);
+      const sisaAkhir = pagu - totalBelanja;
+      const tglCetak = parseTanggalIndo(new Date().toISOString().split('T')[0]).lengkap;
+
+      const rowsHtml = rows.length === 0
+        ? '<tr><td colspan="7" style="border:1px solid #000;padding:12px;text-align:center;font-style:italic;">Belum ada data transaksi.</td></tr>'
+        : rows.map(r => `
+            <tr>
+              <td style="border:1px solid #000;padding:5px;text-align:center;vertical-align:top;">${r.no}</td>
+              <td style="border:1px solid #000;padding:5px;white-space:nowrap;vertical-align:top;">${escapeHtml(r.tglKwitansi)}</td>
+              <td style="border:1px solid #000;padding:5px;font-family:monospace;font-size:8.5pt;vertical-align:top;">${escapeHtml(r.noKwitansi)}</td>
+              <td style="border:1px solid #000;padding:5px;vertical-align:top;">${escapeHtml(r.uraianLengkap)}</td>
+              <td style="border:1px solid #000;padding:5px;vertical-align:top;">${escapeHtml(r.namaPenerima)}</td>
+              <td style="border:1px solid #000;padding:5px;text-align:right;white-space:nowrap;vertical-align:top;">${formatRupiah(r.jumlahBelanja)}</td>
+              <td style="border:1px solid #000;padding:5px;text-align:right;white-space:nowrap;font-weight:bold;vertical-align:top;">${formatRupiah(r.sisaAnggaran)}</td>
+            </tr>
+          `).join('');
+
+      document.getElementById('laporan-pdf-area').innerHTML = `
+        <div class="doc-sheet" style="max-width:100%;">
+          ${buildKopSurat()}
+          <div style="text-align:center;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:12pt;font-weight:bold;text-transform:uppercase;text-decoration:underline;">LAPORAN &amp; REKAPITULASI PENGGUNAAN DANA BOSP</h2>
+            <div style="font-size:10pt;margin-top:3px;">Tahun Anggaran ${escapeHtml(schoolData.tahun)}</div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;background:#f8fafc;border:1px solid #000;padding:7px 12px;margin-bottom:10px;font-size:9.5pt;">
+            <div><b>Pagu Anggaran:</b> ${formatRupiah(pagu)}</div>
+            <div><b>Total Belanja:</b> ${formatRupiah(totalBelanja)}</div>
+            <div><b>Sisa Anggaran:</b> ${formatRupiah(sisaAkhir)}</div>
+          </div>
+
+          <table style="width:100%;border:1px solid #000;font-size:9pt;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #000;padding:6px;width:30px;">No.</th>
+                <th style="border:1px solid #000;padding:6px;width:92px;">Tanggal Kwitansi</th>
+                <th style="border:1px solid #000;padding:6px;width:130px;">Nomor Kwitansi</th>
+                <th style="border:1px solid #000;padding:6px;text-align:left;">Uraian Belanja Lengkap</th>
+                <th style="border:1px solid #000;padding:6px;width:110px;text-align:left;">Nama Penerima</th>
+                <th style="border:1px solid #000;padding:6px;width:96px;text-align:right;">Jumlah Belanja</th>
+                <th style="border:1px solid #000;padding:6px;width:96px;text-align:right;">Sisa Anggaran</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#f8fafc;font-weight:bold;">
+                <td colspan="6" style="border:1px solid #000;padding:5px;text-align:right;">Saldo Awal Pagu Anggaran BOSP Tahun ${escapeHtml(schoolData.tahun)}</td>
+                <td style="border:1px solid #000;padding:5px;text-align:right;white-space:nowrap;">${formatRupiah(pagu)}</td>
+              </tr>
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr style="background:#f1f5f9;font-weight:bold;">
+                <td colspan="5" style="border:1px solid #000;padding:6px;text-align:right;">TOTAL BELANJA &amp; SISA ANGGARAN AKHIR</td>
+                <td style="border:1px solid #000;padding:6px;text-align:right;white-space:nowrap;">${formatRupiah(totalBelanja)}</td>
+                <td style="border:1px solid #000;padding:6px;text-align:right;white-space:nowrap;">${formatRupiah(sisaAkhir)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <table style="width:100%;text-align:center;font-size:10pt;margin-top:28px;">
+            <tr>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>Mengetahui / Menyetujui,</div>
+                <div style="font-weight:bold;">Kepala ${escapeHtml(schoolData.nama)}</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.kepsek)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipKepsek)}</div>
+              </td>
+              <td style="width:50%;vertical-align:bottom;">
+                <div>${escapeHtml(schoolData.kota)}, ${escapeHtml(tglCetak)}</div>
+                <div style="font-weight:bold;">Bendahara Dana BOSP</div>
+                <div style="height:60px;"></div>
+                <div style="font-weight:bold;text-decoration:underline;">${escapeHtml(schoolData.bendahara)}</div>
+                <div>NIP. ${escapeHtml(schoolData.nipBendahara)}</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const modal = document.getElementById('laporan-pdf-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLaporanPDFModal() {
+      const modal = document.getElementById('laporan-pdf-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function exportLaporanCSV() {
+      const rows = getRekapRows();
+      const headers = ['Nomor', 'Tanggal Kwitansi', 'Nomor Kwitansi', 'Uraian Belanja Lengkap', 'Nama Penerima', 'Jumlah Belanja', 'Sisa Anggaran'];
+      const csvRows = rows.map(r => [r.no, r.tglKwitansi, r.noKwitansi, r.uraianLengkap, r.namaPenerima, r.jumlahBelanja, r.sisaAnggaran].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+      const csv = '\uFEFF' + [headers.join(','), ...csvRows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Laporan_Rekap_BOSP_${schoolData.tahun}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File Laporan Excel/CSV berhasil diunduh!');
+    }
+
+    // ==========================================
+    // 10. MASTER DATA SEKOLAH & FORMAT NOMOR
+    // ==========================================
+    function fillSchoolForm() {
+      document.getElementById('sch-kop1').value = schoolData.kop1 || '';
+      document.getElementById('sch-kop2').value = schoolData.kop2 || '';
+      document.getElementById('sch-nama').value = schoolData.nama || '';
+      document.getElementById('sch-alamat').value = schoolData.alamat || '';
+      document.getElementById('sch-kota').value = schoolData.kota || '';
+      document.getElementById('sch-npsn').value = schoolData.npsn || '';
+      document.getElementById('sch-kontak').value = schoolData.kontak || '';
+      document.getElementById('sch-tahun').value = schoolData.tahun || '2026';
+      document.getElementById('sch-bank').value = schoolData.bank || '';
+      document.getElementById('sch-kepsek').value = schoolData.kepsek || '';
+      document.getElementById('sch-nip-kepsek').value = schoolData.nipKepsek || '';
+      document.getElementById('sch-bendahara').value = schoolData.bendahara || '';
+      document.getElementById('sch-nip-bendahara').value = schoolData.nipBendahara || '';
+      document.getElementById('sch-pj-barang').value = schoolData.pjBarang || '';
+      document.getElementById('sch-nip-barang').value = schoolData.nipBarang || '';
+      document.getElementById('sch-pangkat-barang').value = schoolData.pangkatBarang || '';
+      document.getElementById('sch-sk-barang').value = schoolData.skBarang || '';
+      document.getElementById('sch-tgl-sk-barang').value = schoolData.tglSkBarang || '';
+      document.getElementById('sch-pj-kegiatan').value = schoolData.pjKegiatan || '';
+      document.getElementById('sch-nip-kegiatan').value = schoolData.nipKegiatan || '';
+      document.getElementById('sch-pangkat-kegiatan').value = schoolData.pangkatKegiatan || '';
+
+      const fmt = schoolData.formatNomor || DEFAULT_SCHOOL.formatNomor;
+      document.getElementById('fmt-kwt').value = fmt.kwt ?? '';
+      document.getElementById('fmt-np').value = fmt.np ?? '';
+      document.getElementById('fmt-bap').value = fmt.bap ?? '';
+      document.getElementById('fmt-bast').value = fmt.bast ?? '';
+      document.getElementById('fmt-dsb').value = fmt.dsb ?? '';
+      document.getElementById('fmt-faktur').value = fmt.faktur ?? '';
+
+      updateFormatNomorPreview();
+    }
+
+    function updateFormatNomorPreview() {
+      const thn = (document.getElementById('sch-tahun')?.value || '2026').trim();
+      const applyPrev = (tpl) => tpl && tpl.trim() ? tpl.replace(/\{NO\}/g, '001').replace(/\{TAHUN\}/g, thn) : '(Kosong sesuai ketentuan)';
+      document.getElementById('prev-kwt').textContent = applyPrev(document.getElementById('fmt-kwt').value);
+      document.getElementById('prev-np').textContent = applyPrev(document.getElementById('fmt-np').value);
+      document.getElementById('prev-bap').textContent = applyPrev(document.getElementById('fmt-bap').value);
+      document.getElementById('prev-bast').textContent = applyPrev(document.getElementById('fmt-bast').value);
+      document.getElementById('prev-dsb').textContent = applyPrev(document.getElementById('fmt-dsb').value);
+      document.getElementById('prev-faktur').textContent = applyPrev(document.getElementById('fmt-faktur').value);
+    }
+
+    function saveSchoolData(event) {
+      event.preventDefault();
+      schoolData = {
+        ...schoolData,
+        kop1: document.getElementById('sch-kop1').value.trim(),
+        kop2: document.getElementById('sch-kop2').value.trim(),
+        nama: document.getElementById('sch-nama').value.trim(),
+        alamat: document.getElementById('sch-alamat').value.trim(),
+        kota: document.getElementById('sch-kota').value.trim(),
+        npsn: document.getElementById('sch-npsn').value.trim(),
+        kontak: document.getElementById('sch-kontak').value.trim(),
+        tahun: document.getElementById('sch-tahun').value.trim() || '2026',
+        bank: document.getElementById('sch-bank').value.trim(),
+        kepsek: document.getElementById('sch-kepsek').value.trim(),
+        nipKepsek: document.getElementById('sch-nip-kepsek').value.trim(),
+        bendahara: document.getElementById('sch-bendahara').value.trim(),
+        nipBendahara: document.getElementById('sch-nip-bendahara').value.trim(),
+        pjBarang: document.getElementById('sch-pj-barang').value.trim(),
+        nipBarang: document.getElementById('sch-nip-barang').value.trim(),
+        pangkatBarang: document.getElementById('sch-pangkat-barang').value.trim(),
+        skBarang: document.getElementById('sch-sk-barang').value.trim(),
+        tglSkBarang: document.getElementById('sch-tgl-sk-barang').value.trim(),
+        pjKegiatan: document.getElementById('sch-pj-kegiatan').value.trim(),
+        nipKegiatan: document.getElementById('sch-nip-kegiatan').value.trim(),
+        pangkatKegiatan: document.getElementById('sch-pangkat-kegiatan').value.trim(),
+        formatNomor: {
+          kwt: document.getElementById('fmt-kwt').value.trim(),
+          np: document.getElementById('fmt-np').value.trim(),
+          bap: document.getElementById('fmt-bap').value.trim(),
+          bast: document.getElementById('fmt-bast').value.trim(),
+          dsb: document.getElementById('fmt-dsb').value.trim(),
+          faktur: document.getElementById('fmt-faktur').value.trim()
+        }
+      };
+      saveToStorage(STORAGE_SCHOOL, schoolData);
+      updateHeaderSchool();
+      renderDashboard();
+      renderLaporan();
+      showToast('Master Data Sekolah & Format Nomor berhasil disimpan!');
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        schoolData.logoDataUrl = ev.target.result;
+        saveToStorage(STORAGE_SCHOOL, schoolData);
+        showToast('Logo KOP Surat berhasil diunggah!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      schoolData.logoDataUrl = '';
+      saveToStorage(STORAGE_SCHOOL, schoolData);
+      showToast('Logo KOP dikembalikan ke default.');
+    }
+
+    // ==========================================
+    // 11. BACKUP, RESTORE & RESET DATA
+    // ==========================================
+    function backupDataJSON() {
+      const payload = {
+        schoolData,
+        budgetData,
+        transactions,
+        rekananList,
+        komponenList,
+        subKegiatanList,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_LPJ_BOSP_${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File Backup (.JSON) berhasil diunduh!');
+    }
+
+    function restoreDataJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.schoolData) {
+            schoolData = {
+              ...DEFAULT_SCHOOL,
+              ...parsed.schoolData,
+              formatNomor: { ...DEFAULT_SCHOOL.formatNomor, ...(parsed.schoolData.formatNomor || {}) }
+            };
+            saveToStorage(STORAGE_SCHOOL, schoolData);
+          }
+          if (parsed.budgetData) {
+            budgetData = { ...DEFAULT_BUDGET, ...parsed.budgetData };
+            saveToStorage(STORAGE_BUDGET, budgetData);
+          }
+          if (Array.isArray(parsed.transactions)) {
+            transactions = parsed.transactions;
+            saveToStorage(STORAGE_TRX, transactions);
+          }
+          if (Array.isArray(parsed.rekananList)) {
+            rekananList = parsed.rekananList;
+            saveToStorage(STORAGE_REKANAN, rekananList);
+          }
+          if (Array.isArray(parsed.komponenList)) {
+            komponenList = parsed.komponenList;
+            saveToStorage(STORAGE_KOMPONEN, komponenList);
+          }
+          if (Array.isArray(parsed.subKegiatanList)) {
+            subKegiatanList = parsed.subKegiatanList;
+            saveToStorage(STORAGE_SUB_KEGIATAN, subKegiatanList);
+          }
+          updateHeaderSchool();
+          renderDashboard();
+          renderLaporan();
+          fillSchoolForm();
+          showToast('Restore data berhasil dipulihkan!');
+        } catch (err) {
+          showToast('File backup JSON tidak valid atau rusak.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('reset-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeResetData() {
+      localStorage.removeItem(STORAGE_SCHOOL);
+      localStorage.removeItem(STORAGE_TRX);
+      localStorage.removeItem(STORAGE_BUDGET);
+      localStorage.removeItem(STORAGE_REKANAN);
+      localStorage.removeItem(STORAGE_KOMPONEN);
+      localStorage.removeItem(STORAGE_SUB_KEGIATAN);
+      schoolData = JSON.parse(JSON.stringify(DEFAULT_SCHOOL));
+      budgetData = JSON.parse(JSON.stringify(DEFAULT_BUDGET));
+      transactions = JSON.parse(JSON.stringify(DEFAULT_TRANSACTIONS));
+      rekananList = JSON.parse(JSON.stringify(DEFAULT_REKANAN));
+      komponenList = JSON.parse(JSON.stringify(DEFAULT_KOMPONEN));
+      subKegiatanList = JSON.parse(JSON.stringify(DEFAULT_SUB_KEGIATAN));
+      updateHeaderSchool();
+      renderDashboard();
+      renderBudget();
+      renderLaporan();
+      fillSchoolForm();
+      closeResetModal();
+      showToast('Seluruh data berhasil direset ke pengaturan awal.');
+    }
+
+    // ==========================================
+    // 12. INISIALISASI AWAL APLIKASI
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderSchool();
+      fillSchoolForm();
+      renderBudget();
+      switchTab('dashboard');
+      const passInput = document.getElementById('login-password');
+      if (passInput) passInput.focus();
+    });
+  </script>
+</body>
+</html>
