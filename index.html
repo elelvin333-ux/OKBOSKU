@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SI-BOSP PRO - Aplikasi Pelaporan LPJ Dana BOSP</title>
+  <title>OKBOSKU - Aplikasi Pelaporan LPJ Dana BOSP</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,11 +88,10 @@
     <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-orange-200/80 overflow-hidden">
       <!-- Header Login -->
       <div class="bg-gradient-to-r from-[#5c1d0c] via-orange-600 to-amber-500 p-7 text-center text-white">
-        <div id="login-logo-box" class="w-16 h-16 mx-auto rounded-2xl bg-white/20 backdrop-blur border border-white/30 flex items-center justify-center shadow-lg mb-3 text-2xl font-black">
-          B
+        <div id="login-logo-box" class="w-16 h-16 mx-auto rounded-2xl bg-white/95 backdrop-blur border border-white/50 flex items-center justify-center shadow-lg mb-3 p-1.5">
         </div>
-        <h1 class="text-xl font-black tracking-wide">SI-BOSP PRO</h1>
-        <p id="login-school-name" class="text-xs font-bold text-orange-50 mt-0.5 uppercase tracking-wider">UPT SMK NEGERI 4 SINJAI</p>
+        <h1 class="text-xl font-black tracking-wide">OKBOSKU</h1>
+        <p id="login-school-name" class="text-xs font-bold text-orange-50 mt-0.5 uppercase tracking-wider">SMKN ONE PIECE</p>
         <p id="login-school-meta" class="text-[11px] text-orange-100 mt-1">Aplikasi Pelaporan LPJ Dana BOSP • TA 2026</p>
       </div>
 
@@ -153,12 +152,11 @@
       <!-- Brand Header -->
       <div class="p-5 border-b border-orange-900/70 flex items-center justify-between">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg text-[#431407] font-black text-lg flex-shrink-0">
-            B
+          <div id="sidebar-logo-box" class="w-10 h-10 rounded-xl bg-white/95 flex items-center justify-center shadow-lg p-1 flex-shrink-0">
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm font-extrabold tracking-wide leading-tight truncate">SI-BOSP PRO</h1>
-            <p id="sidebar-school-name" class="text-[11px] text-orange-200/90 font-medium truncate">UPT SMK NEGERI 4 SINJAI</p>
+            <h1 class="text-sm font-extrabold tracking-wide leading-tight truncate">OKBOSKU</h1>
+            <p id="sidebar-school-name" class="text-[11px] text-orange-200/90 font-medium truncate">SMKN ONE PIECE</p>
           </div>
         </div>
         <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg bg-orange-900/70 hover:bg-orange-800 text-xs font-bold">
@@ -232,7 +230,7 @@
           </button>
           <div>
             <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Dashboard Utama</h2>
-            <p id="header-school-subtitle" class="text-[11px] text-slate-500">UPT SMK NEGERI 4 SINJAI • Tahun Anggaran 2026</p>
+            <p id="header-school-subtitle" class="text-[11px] text-slate-500">SMKN ONE PIECE • Tahun Anggaran 2026</p>
           </div>
         </div>
         <button type="button" onclick="openTrxModal()" class="bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-700 hover:to-amber-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-orange-200 flex items-center gap-2 transition active:scale-95">
@@ -948,8 +946,8 @@
     // 1. KONSTANTA STORAGE & DATA DEFAULT
     // ==========================================
     const APP_PASSWORD = '1234';
-    const STORAGE_SCHOOL = 'lpj_bosp_sederhana_school_v2';
-    const STORAGE_TRX = 'lpj_bosp_sederhana_trx_v2';
+    const STORAGE_SCHOOL = 'lpj_bosp_sederhana_school_v4';
+    const STORAGE_TRX = 'lpj_bosp_sederhana_trx_v3';
     const STORAGE_BUDGET = 'lpj_bosp_sederhana_budget_v2';
     const STORAGE_REKANAN = 'lpj_bosp_sederhana_rekanan_v2';
     const STORAGE_KOMPONEN = 'lpj_bosp_sederhana_komponen_v2';
@@ -958,32 +956,32 @@
     const DEFAULT_SCHOOL = {
       kop1: 'PEMERINTAH PROVINSI SULAWESI SELATAN',
       kop2: 'DINAS PENDIDIKAN',
-      nama: 'UPT SMK NEGERI 4 SINJAI',
+      nama: 'SMKN ONE PIECE',
       alamat: 'Pulau Kambuno Desa Pulau Harapan Kec. Pulau Sembilan Sinjai',
       kota: 'Sinjai',
       npsn: '69753657',
-      kontak: 'Kode Pos: 92616 | Telp: 081241164063 | Email: smkn4sinjaip9@gmail.com',
+      kontak: 'Kode Pos: 92616 | Telp: 081241164063 | Email: smknonepiece@gmail.com',
       tahun: '2026',
       bank: 'Bank Sulselbar Cabang Sinjai',
-      kepsek: 'Andi Aminah, S.Pd., Gr',
+      kepsek: 'Ahmad LUFFI',
       nipKepsek: '19701009 200604 2 002',
-      bendahara: 'SUARDI',
+      bendahara: 'Roronoa Zoro',
       nipBendahara: '198803112025211045',
       pjBarang: 'Irwan Elvin, S.Pd',
       nipBarang: '198806152022211008',
       pangkatBarang: 'IX',
-      skBarang: '421.5/ 010- UPT SMKN.4/SJ/DISDIK Tahun 2026',
+      skBarang: '421.5/ 010- SMKN.OP/DISDIK Tahun 2026',
       tglSkBarang: '2 Januari 2026',
-      pjKegiatan: 'MUTMAINNAH',
+      pjKegiatan: 'Kurosanji',
       nipKegiatan: '199207012023212041',
       pangkatKegiatan: 'IX',
       logoDataUrl: '',
       formatNomor: {
-        kwt: '900/{NO}/ SMKN4-SJ/KWT/BOSP/{TAHUN}',
-        np: '900/{NO}/SMKN4-SJ/NP/BOSP/{TAHUN}',
-        bap: '900/{NO}/SMKN4-SJ/BAP/BOSP/{TAHUN}',
-        bast: '900/{NO}/SMKN4-SJ/BAST/BOSP/{TAHUN}',
-        dsb: '900/{NO}/SMKN4-SJ/DSB/BOSP/{TAHUN}',
+        kwt: '900/{NO}/ SMKN-OP/KWT/BOSP/{TAHUN}',
+        np: '900/{NO}/SMKN-OP/NP/BOSP/{TAHUN}',
+        bap: '900/{NO}/SMKN-OP/BAP/BOSP/{TAHUN}',
+        bast: '900/{NO}/SMKN-OP/BAST/BOSP/{TAHUN}',
+        dsb: '900/{NO}/SMKN-OP/DSB/BOSP/{TAHUN}',
         faktur: ''
       }
     };
@@ -1041,7 +1039,7 @@
         alamatToko: 'Kambuno',
         telpToko: '',
         npwp: '',
-        pjNama: 'MUTMAINNAH',
+        pjNama: 'Kurosanji',
         pjPangkat: 'IX',
         pjNip: '199207012023212041',
         diskon: 0,
@@ -1237,20 +1235,92 @@
       const loginName = document.getElementById('login-school-name');
       const loginMeta = document.getElementById('login-school-meta');
       const loginLogo = document.getElementById('login-logo-box');
+      const sidebarLogo = document.getElementById('sidebar-logo-box');
       if (loginName) loginName.textContent = schoolData.nama || 'Nama Sekolah';
       if (loginMeta) loginMeta.textContent = `Aplikasi Pelaporan LPJ Dana BOSP • TA ${schoolData.tahun || '2026'}`;
       if (loginLogo) {
         if (schoolData.logoDataUrl) {
           loginLogo.innerHTML = `<img src="${schoolData.logoDataUrl}" alt="Logo" class="w-12 h-12 object-contain rounded-lg" />`;
         } else {
-          loginLogo.textContent = 'B';
+          loginLogo.innerHTML = getDefaultLogoSVG('width:50px;height:50px;');
+        }
+      }
+      if (sidebarLogo) {
+        if (schoolData.logoDataUrl) {
+          sidebarLogo.innerHTML = `<img src="${schoolData.logoDataUrl}" alt="Logo" class="w-8 h-8 object-contain rounded-md" />`;
+        } else {
+          sidebarLogo.innerHTML = getDefaultLogoSVG('width:32px;height:32px;');
         }
       }
     }
 
+    function getDefaultLogoSVG(styleStr = 'width:66px;height:66px;') {
+      return `
+        <svg viewBox="0 0 120 120" style="${styleStr}display:block;">
+          <!-- Tulang Menyilang -->
+          <g stroke="#111827" stroke-width="2.5" fill="#ffffff" stroke-linecap="round">
+            <line x1="22" y1="26" x2="98" y2="96" stroke="#111827" stroke-width="11" />
+            <line x1="22" y1="26" x2="98" y2="96" stroke="#ffffff" stroke-width="6.5" />
+            <circle cx="19" cy="22" r="5.5" /><circle cx="25" cy="30" r="5.5" />
+            <circle cx="95" cy="92" r="5.5" /><circle cx="101" cy="100" r="5.5" />
+
+            <line x1="98" y1="26" x2="22" y2="96" stroke="#111827" stroke-width="11" />
+            <line x1="98" y1="26" x2="22" y2="96" stroke="#ffffff" stroke-width="6.5" />
+            <circle cx="101" cy="22" r="5.5" /><circle cx="95" cy="30" r="5.5" />
+            <circle cx="25" cy="92" r="5.5" /><circle cx="19" cy="100" r="5.5" />
+          </g>
+
+          <!-- Tengkorak -->
+          <circle cx="60" cy="64" r="26" fill="#ffffff" stroke="#111827" stroke-width="3" />
+          <path d="M44,80 L44,94 Q60,104 76,94 L76,80 Z" fill="#ffffff" stroke="#111827" stroke-width="3" />
+          <!-- Gigi -->
+          <line x1="45" y1="88" x2="75" y2="88" stroke="#111827" stroke-width="2" />
+          <line x1="52" y1="82" x2="52" y2="97" stroke="#111827" stroke-width="2" />
+          <line x1="60" y1="82" x2="60" y2="99" stroke="#111827" stroke-width="2" />
+          <line x1="68" y1="82" x2="68" y2="97" stroke="#111827" stroke-width="2" />
+
+          <!-- Mata & Hidung -->
+          <circle cx="49" cy="63" r="6.8" fill="#111827" />
+          <circle cx="71" cy="63" r="6.8" fill="#111827" />
+          <polygon points="60,69 56.5,76 63.5,76" fill="#111827" />
+
+          <!-- Topi Jerami (Straw Hat) -->
+          <ellipse cx="60" cy="45" rx="44" ry="9.5" fill="#facc15" stroke="#111827" stroke-width="3" />
+          <path d="M31,43 C31,20 89,20 89,43 Z" fill="#facc15" stroke="#111827" stroke-width="3" />
+          <!-- Pita Merah Topi -->
+          <path d="M31.5,37 Q60,42 88.5,37 L89,43 Q60,48 31,43 Z" fill="#dc2626" stroke="#111827" stroke-width="2" />
+        </svg>
+      `;
+    }
+
     // ==========================================
-    // 3B. LOGIN HALAMAN DEPAN & KELUAR APLIKASI
+    // 3B. LOGIN & LOGOUT APLIKASI
     // ==========================================
+    function handleLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('login-password');
+      const errBox = document.getElementById('login-error');
+      const errText = document.getElementById('login-error-text');
+      const val = (input.value || '').trim();
+
+      if (val === APP_PASSWORD) {
+        document.getElementById('login-screen').classList.add('hidden');
+        const shell = document.getElementById('app-shell');
+        shell.classList.remove('hidden');
+        shell.classList.add('flex');
+        input.value = '';
+        errBox.classList.add('hidden');
+        errBox.classList.remove('flex');
+        showToast('Berhasil masuk ke OKBOSKU!');
+      } else {
+        errText.textContent = 'Password salah! Silakan masukkan password yang benar.';
+        errBox.classList.remove('hidden');
+        errBox.classList.add('flex');
+        input.value = '';
+        input.focus();
+      }
+    }
+
     function clearLoginError() {
       const errBox = document.getElementById('login-error');
       if (errBox) {
@@ -1263,58 +1333,31 @@
       const input = document.getElementById('login-password');
       const btn = document.getElementById('toggle-pass-btn');
       if (!input) return;
-      const isPassword = input.type === 'password';
-      input.type = isPassword ? 'text' : 'password';
-      if (btn) btn.textContent = isPassword ? '🙈' : '👁️';
-    }
-
-    function handleLogin(event) {
-      event.preventDefault();
-      const input = document.getElementById('login-password');
-      const val = (input.value || '').trim();
-      if (val === APP_PASSWORD) {
-        clearLoginError();
-        input.value = '';
-        input.type = 'password';
-        document.getElementById('toggle-pass-btn').textContent = '👁️';
-
-        const loginScreen = document.getElementById('login-screen');
-        const appShell = document.getElementById('app-shell');
-        loginScreen.classList.add('hidden');
-        loginScreen.classList.remove('flex');
-        appShell.classList.remove('hidden');
-        appShell.classList.add('flex');
-
-        showToast('Berhasil masuk ke aplikasi LPJ Dana BOSP!');
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (btn) btn.textContent = '🙈';
       } else {
-        const errBox = document.getElementById('login-error');
-        document.getElementById('login-error-text').textContent = 'Password salah! Silakan masukkan password yang benar.';
-        errBox.classList.remove('hidden');
-        errBox.classList.add('flex');
-        input.value = '';
-        input.focus();
+        input.type = 'password';
+        if (btn) btn.textContent = '👁️';
       }
     }
 
     function handleLogout() {
       toggleMobileSidebar(false);
-      const loginScreen = document.getElementById('login-screen');
-      const appShell = document.getElementById('app-shell');
-      appShell.classList.add('hidden');
-      appShell.classList.remove('flex');
-      loginScreen.classList.remove('hidden');
-      loginScreen.classList.add('flex');
-      clearLoginError();
-      const input = document.getElementById('login-password');
-      if (input) {
-        input.value = '';
-        setTimeout(() => input.focus(), 50);
+      const shell = document.getElementById('app-shell');
+      shell.classList.add('hidden');
+      shell.classList.remove('flex');
+      document.getElementById('login-screen').classList.remove('hidden');
+      const passInput = document.getElementById('login-password');
+      if (passInput) {
+        passInput.value = '';
+        passInput.focus();
       }
       showToast('Aplikasi telah dikunci.');
     }
 
     // ==========================================
-    // 4. DASHBOARD UTAMA
+    // 4. DASHBOARD UTAMA & DAFTAR TRANSAKSI
     // ==========================================
     function renderDashboard() {
       const pagu = Number(budgetData.pagu) || 0;
@@ -1324,7 +1367,7 @@
 
       document.getElementById('kpi-pagu').textContent = formatRupiah(pagu);
       document.getElementById('kpi-realisasi').textContent = formatRupiah(realisasi);
-      document.getElementById('kpi-persen').textContent = `Serapan ${persen}% dari total pagu`;
+      document.getElementById('kpi-persen').textContent = `Serapan ${persen}%`;
       document.getElementById('kpi-sisa').textContent = formatRupiah(sisa);
       document.getElementById('kpi-jumlah').textContent = `${transactions.length} Paket`;
 
@@ -1332,12 +1375,18 @@
       const filtered = transactions.filter(t => {
         if (!q) return true;
         const noKwt = getNomorSurat(t.noUrut, 'kwt').toLowerCase();
-        return noKwt.includes(q) || (t.uraian || '').toLowerCase().includes(q) || (t.toko || '').toLowerCase().includes(q) || (t.pemilik || '').toLowerCase().includes(q);
+        return (
+          noKwt.includes(q) ||
+          String(t.noUrut || '').toLowerCase().includes(q) ||
+          String(t.uraian || '').toLowerCase().includes(q) ||
+          String(t.toko || '').toLowerCase().includes(q) ||
+          String(t.pemilik || '').toLowerCase().includes(q)
+        );
       });
 
       const tbody = document.getElementById('trx-table-body');
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-500">Belum ada data transaksi. Klik tombol <b>+ Tambah Transaksi LPJ</b> di kanan atas.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-slate-500">Belum ada transaksi LPJ. Klik <b>+ Tambah Transaksi LPJ</b> untuk memulai.</td></tr>';
         return;
       }
 
@@ -1349,14 +1398,16 @@
           <tr class="hover:bg-orange-50/50 transition">
             <td class="p-3.5 align-top">
               <span class="inline-block font-mono font-extrabold text-[11px] bg-orange-100 text-orange-950 px-2.5 py-1 rounded-lg">${escapeHtml(noKwt)}</span>
-              <p class="text-[11px] text-slate-500 mt-1">Tgl: ${escapeHtml(tgl)}</p>
+              <div class="text-[11px] text-slate-500 mt-1">Tgl: ${escapeHtml(tgl)}</div>
             </td>
             <td class="p-3.5 align-top">
-              <p class="font-bold text-slate-900">${escapeHtml(t.uraian)}</p>
-              <p class="text-[11px] text-orange-700 font-semibold mt-0.5">${escapeHtml(t.toko)} (${escapeHtml(t.pemilik)})</p>
-              <p class="text-[10px] text-slate-500">${escapeHtml(t.komponen || '')}</p>
+              <div class="font-bold text-slate-900">${escapeHtml(t.uraian)}</div>
+              <div class="text-[11px] text-orange-700 font-semibold mt-0.5">${escapeHtml(t.toko)} (${escapeHtml(t.pemilik)})</div>
+              <div class="text-[10px] text-slate-500">${escapeHtml(t.komponen)}</div>
             </td>
-            <td class="p-3.5 text-center align-top font-bold text-slate-700">${(t.items || []).length} Item</td>
+            <td class="p-3.5 text-center align-top font-bold text-slate-700">
+              ${(t.items || []).length} Item
+            </td>
             <td class="p-3.5 text-right align-top">
               <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-lg whitespace-nowrap">${formatRupiah(totals.total)}</span>
             </td>
@@ -1368,7 +1419,7 @@
                 <button type="button" onclick="openTrxModal('${t.id}')" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded-lg text-[11px] font-bold transition">
                   ✏️ Edit
                 </button>
-                <button type="button" onclick="deleteTransaction('${t.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition">
+                <button type="button" onclick="deleteTransaction('${t.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition" title="Hapus Transaksi">
                   🗑️
                 </button>
               </div>
@@ -1379,41 +1430,36 @@
     }
 
     // ==========================================
-    // 5. MODAL TRANSAKSI & DROPDOWN REKANAN
+    // 5. FORM INPUT / EDIT TRANSAKSI & DROPDOWN
     // ==========================================
-    function renderRekananDropdown(selectedIdx = '') {
-      const select = document.getElementById('trx-rekanan-select');
-      if (!select) return;
-      let html = '<option value="">-- Pilih Rekanan Tersimpan --</option>';
-      rekananList.forEach((rek, idx) => {
-        const label = rek.npwp ? `${rek.toko} (${rek.pemilik} - NPWP: ${rek.npwp})` : `${rek.toko} (${rek.pemilik})`;
-        html += `<option value="${idx}">${escapeHtml(label)}</option>`;
-      });
-      select.innerHTML = html;
-      select.value = selectedIdx !== '' ? String(selectedIdx) : '';
+    function populateRekananDropdown(selectedToko = '') {
+      const sel = document.getElementById('trx-rekanan-select');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Pilih Rekanan Tersimpan --</option>' +
+        rekananList.map((r, idx) => `<option value="${idx}">${escapeHtml(r.toko)} — ${escapeHtml(r.pemilik)}</option>`).join('');
+      if (selectedToko) {
+        const idx = rekananList.findIndex(r => r.toko.toLowerCase() === selectedToko.toLowerCase());
+        if (idx >= 0) sel.value = String(idx);
+      }
     }
 
     function selectRekananFromDropdown(val) {
-      if (val === '' || val === null || val === undefined) return;
-      const rek = rekananList[Number(val)];
-      if (!rek) return;
-      document.getElementById('trx-toko').value = rek.toko || '';
-      document.getElementById('trx-pemilik').value = rek.pemilik || '';
-      document.getElementById('trx-alamat-toko').value = rek.alamatToko || '';
-      document.getElementById('trx-telp-toko').value = rek.telpToko || '';
-      document.getElementById('trx-npwp-toko').value = rek.npwp || '';
-      showToast(`Data rekanan "${rek.toko}" diterapkan.`);
+      if (val === '') return;
+      const r = rekananList[Number(val)];
+      if (!r) return;
+      document.getElementById('trx-toko').value = r.toko || '';
+      document.getElementById('trx-pemilik').value = r.pemilik || '';
+      document.getElementById('trx-alamat-toko').value = r.alamat || '';
+      document.getElementById('trx-telp-toko').value = r.telp || '';
+      document.getElementById('trx-npwp-toko').value = r.npwp || '';
     }
 
     function openRekananModal() {
-      document.getElementById('rek-toko').value = '';
-      document.getElementById('rek-pemilik').value = '';
-      document.getElementById('rek-alamat').value = '';
-      document.getElementById('rek-telp').value = '';
-      document.getElementById('rek-npwp').value = '';
+      document.getElementById('rekanan-form').reset();
       const modal = document.getElementById('rekanan-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.getElementById('rek-toko').focus();
     }
 
     function closeRekananModal() {
@@ -1424,35 +1470,30 @@
 
     function saveNewRekanan(event) {
       event.preventDefault();
-      const newRek = {
+      const item = {
         toko: document.getElementById('rek-toko').value.trim(),
         pemilik: document.getElementById('rek-pemilik').value.trim(),
-        alamatToko: document.getElementById('rek-alamat').value.trim(),
-        telpToko: document.getElementById('rek-telp').value.trim(),
+        alamat: document.getElementById('rek-alamat').value.trim(),
+        telp: document.getElementById('rek-telp').value.trim(),
         npwp: document.getElementById('rek-npwp').value.trim()
       };
-      if (!newRek.toko) {
-        showToast('Nama Toko / Rekanan wajib diisi.', 'error');
-        return;
-      }
-      rekananList.push(newRek);
+      if (!item.toko) return;
+      rekananList.push(item);
       saveToStorage(STORAGE_REKANAN, rekananList);
-      const newIdx = rekananList.length - 1;
-      renderRekananDropdown(newIdx);
-      selectRekananFromDropdown(newIdx);
+      populateRekananDropdown(item.toko);
+      selectRekananFromDropdown(String(rekananList.length - 1));
       closeRekananModal();
-      showToast(`Rekanan "${newRek.toko}" berhasil disimpan & dipilih!`);
+      showToast(`Rekanan "${item.toko}" berhasil disimpan!`);
     }
 
-    function renderKomponenDropdown(selectedValue = '') {
-      const select = document.getElementById('trx-komponen-select');
-      if (!select) return;
-      let html = '<option value="">-- Pilih Komponen BOSP --</option>';
-      komponenList.forEach(item => {
-        html += `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`;
-      });
-      select.innerHTML = html;
-      select.value = komponenList.includes(selectedValue) ? selectedValue : '';
+    function populateKomponenDropdown(selectedVal = '') {
+      const sel = document.getElementById('trx-komponen-select');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Pilih Komponen BOSP --</option>' +
+        komponenList.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join('');
+      if (selectedVal && komponenList.includes(selectedVal)) {
+        sel.value = selectedVal;
+      }
     }
 
     function selectKomponenFromDropdown(val) {
@@ -1460,15 +1501,14 @@
       document.getElementById('trx-komponen').value = val;
     }
 
-    function renderSubKegiatanDropdown(selectedValue = '') {
-      const select = document.getElementById('trx-sub-kegiatan-select');
-      if (!select) return;
-      let html = '<option value="">-- Pilih Sub Kegiatan ARKAS --</option>';
-      subKegiatanList.forEach(item => {
-        html += `<option value="${escapeHtml(item)}">${escapeHtml(item)}</option>`;
-      });
-      select.innerHTML = html;
-      select.value = subKegiatanList.includes(selectedValue) ? selectedValue : '';
+    function populateSubKegiatanDropdown(selectedVal = '') {
+      const sel = document.getElementById('trx-sub-kegiatan-select');
+      if (!sel) return;
+      sel.innerHTML = '<option value="">-- Pilih Sub Kegiatan ARKAS --</option>' +
+        subKegiatanList.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (selectedVal && subKegiatanList.includes(selectedVal)) {
+        sel.value = selectedVal;
+      }
     }
 
     function selectSubKegiatanFromDropdown(val) {
@@ -1477,24 +1517,18 @@
     }
 
     function openMasterItemModal(type) {
-      const modal = document.getElementById('master-item-modal');
+      document.getElementById('master-item-form').reset();
       document.getElementById('master-item-type').value = type;
-      const input = document.getElementById('master-item-input');
-      input.value = '';
-
-      if (type === 'komponen') {
-        document.getElementById('master-item-title').textContent = 'Tambah Komponen BOSP Baru';
-        document.getElementById('master-item-label').textContent = 'Nama Komponen BOSP';
-        input.placeholder = 'Contoh: Pemeliharaan Sarana dan Prasarana Sekolah';
-      } else {
-        document.getElementById('master-item-title').textContent = 'Tambah Sub Kegiatan Baru';
-        document.getElementById('master-item-label').textContent = 'Kode & Nama Sub Kegiatan';
-        input.placeholder = 'Contoh: 05.08.01 Pemeliharaan Prasarana Lahan, Bangunan dan Ruang';
-      }
-
+      const isKomponen = type === 'komponen';
+      document.getElementById('master-item-title').textContent = isKomponen ? 'Tambah Komponen BOSP Baru' : 'Tambah Sub Kegiatan ARKAS Baru';
+      document.getElementById('master-item-label').textContent = isKomponen ? 'Nama Komponen BOSP' : 'Kode & Nama Sub Kegiatan';
+      document.getElementById('master-item-input').placeholder = isKomponen
+        ? 'Contoh: Pengadaan Sarana Praktik Kejuruan'
+        : 'Contoh: 05.08.05 Pemeliharaan Perlengkapan Sekolah';
+      const modal = document.getElementById('master-item-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      setTimeout(() => input.focus(), 50);
+      document.getElementById('master-item-input').focus();
     }
 
     function closeMasterItemModal() {
@@ -1507,110 +1541,89 @@
       event.preventDefault();
       const type = document.getElementById('master-item-type').value;
       const val = document.getElementById('master-item-input').value.trim();
-      if (!val) {
-        showToast('Isian tidak boleh kosong.', 'error');
-        return;
-      }
+      if (!val) return;
 
       if (type === 'komponen') {
         if (!komponenList.includes(val)) {
           komponenList.push(val);
           saveToStorage(STORAGE_KOMPONEN, komponenList);
         }
-        renderKomponenDropdown(val);
+        populateKomponenDropdown(val);
         document.getElementById('trx-komponen').value = val;
-        showToast('Komponen BOSP baru berhasil disimpan & dipilih!');
+        showToast('Komponen BOSP baru berhasil disimpan!');
       } else {
         if (!subKegiatanList.includes(val)) {
           subKegiatanList.push(val);
           saveToStorage(STORAGE_SUB_KEGIATAN, subKegiatanList);
         }
-        renderSubKegiatanDropdown(val);
+        populateSubKegiatanDropdown(val);
         document.getElementById('trx-sub-kegiatan').value = val;
-        showToast('Sub Kegiatan baru berhasil disimpan & dipilih!');
+        showToast('Sub Kegiatan baru berhasil disimpan!');
       }
-
       closeMasterItemModal();
     }
 
     function openTrxModal(trxId = null) {
-      const modal = document.getElementById('trx-modal');
-      const title = document.getElementById('trx-modal-title');
+      const form = document.getElementById('trx-form');
+      form.reset();
+      document.getElementById('trx-items-body').innerHTML = '';
+      tempTrxFotoDataUrl = '';
+
       const today = new Date().toISOString().split('T')[0];
+      const existing = trxId ? transactions.find(t => t.id === trxId) : null;
 
-      renderRekananDropdown();
-      document.getElementById('trx-foto-input').value = '';
+      if (existing) {
+        document.getElementById('trx-modal-title').textContent = `Edit Transaksi LPJ (No. ${existing.noUrut})`;
+        document.getElementById('trx-id').value = existing.id;
+        document.getElementById('trx-no-urut').value = existing.noUrut || '';
+        document.getElementById('trx-tgl-pesan').value = existing.tglPesan || today;
+        document.getElementById('trx-tgl-terima').value = existing.tglTerima || today;
+        document.getElementById('trx-tgl-kwitansi').value = existing.tglKwitansi || existing.tglTerima || today;
+        document.getElementById('trx-komponen').value = existing.komponen || '';
+        document.getElementById('trx-sub-kegiatan').value = existing.subKegiatan || '';
+        document.getElementById('trx-uraian').value = existing.uraian || '';
+        document.getElementById('trx-metode').value = existing.metode || 'Non-Tunai (CMS Bank Sulselbar)';
+        document.getElementById('trx-bank').value = existing.bank || schoolData.bank || '';
+        document.getElementById('trx-redaksi-kwt').value = existing.redaksiKwitansi || '';
+        document.getElementById('trx-toko').value = existing.toko || '';
+        document.getElementById('trx-pemilik').value = existing.pemilik || '';
+        document.getElementById('trx-jabatan-toko').value = existing.jabatanToko || 'Pemilik Toko';
+        document.getElementById('trx-alamat-toko').value = existing.alamatToko || '';
+        document.getElementById('trx-telp-toko').value = existing.telpToko || '';
+        document.getElementById('trx-npwp-toko').value = existing.npwp || '';
+        document.getElementById('trx-pj-nama').value = existing.pjNama || schoolData.pjKegiatan || '';
+        document.getElementById('trx-pj-pangkat').value = existing.pjPangkat || schoolData.pangkatKegiatan || '';
+        document.getElementById('trx-pj-nip').value = existing.pjNip || schoolData.nipKegiatan || '';
+        document.getElementById('trx-diskon').value = Number(existing.diskon) || 0;
+        document.getElementById('trx-ppn').value = Number(existing.ppn) || 0;
+        document.getElementById('trx-pph').value = Number(existing.pph) || 0;
+        tempTrxFotoDataUrl = existing.fotoDataUrl || '';
 
-      if (trxId) {
-        const trx = transactions.find(t => t.id === trxId);
-        if (!trx) return;
-        title.textContent = `Edit Transaksi LPJ (No. ${trx.noUrut})`;
-        document.getElementById('trx-id').value = trx.id;
-        document.getElementById('trx-no-urut').value = trx.noUrut || '';
-        document.getElementById('trx-tgl-pesan').value = trx.tglPesan || today;
-        document.getElementById('trx-tgl-terima').value = trx.tglTerima || today;
-        document.getElementById('trx-tgl-kwitansi').value = trx.tglKwitansi || today;
-        document.getElementById('trx-komponen').value = trx.komponen || '';
-        renderKomponenDropdown(trx.komponen || '');
-        document.getElementById('trx-sub-kegiatan').value = trx.subKegiatan || '';
-        renderSubKegiatanDropdown(trx.subKegiatan || '');
-        document.getElementById('trx-uraian').value = trx.uraian || '';
-        document.getElementById('trx-metode').value = trx.metode || 'Non-Tunai (CMS Bank Sulselbar)';
-        document.getElementById('trx-bank').value = trx.bank || schoolData.bank || '';
-        document.getElementById('trx-redaksi-kwt').value = trx.redaksiKwitansi || '';
-        document.getElementById('trx-toko').value = trx.toko || '';
-        document.getElementById('trx-pemilik').value = trx.pemilik || '';
-        document.getElementById('trx-jabatan-toko').value = trx.jabatanToko || 'Pemilik Toko';
-        document.getElementById('trx-alamat-toko').value = trx.alamatToko || '';
-        document.getElementById('trx-telp-toko').value = trx.telpToko || '';
-        document.getElementById('trx-npwp-toko').value = trx.npwp || '';
-        document.getElementById('trx-pj-nama').value = trx.pjNama || schoolData.pjKegiatan || '';
-        document.getElementById('trx-pj-pangkat').value = trx.pjPangkat || schoolData.pangkatKegiatan || '';
-        document.getElementById('trx-pj-nip').value = trx.pjNip || schoolData.nipKegiatan || '';
-        document.getElementById('trx-diskon').value = Number(trx.diskon) || 0;
-        document.getElementById('trx-ppn').value = Number(trx.ppn) || 0;
-        document.getElementById('trx-pph').value = Number(trx.pph) || 0;
-        tempTrxFotoDataUrl = trx.fotoDataUrl || '';
+        populateRekananDropdown(existing.toko || '');
+        populateKomponenDropdown(existing.komponen || '');
+        populateSubKegiatanDropdown(existing.subKegiatan || '');
 
-        const tbody = document.getElementById('trx-items-body');
-        tbody.innerHTML = '';
-        (trx.items && trx.items.length ? trx.items : [{ nama: '', qty: 1, satuan: 'Unit', harga: 0 }]).forEach(it => addItemRow(it));
+        (existing.items && existing.items.length > 0 ? existing.items : [{ nama: '', qty: 1, satuan: 'Unit', harga: 0 }]).forEach(it => addItemRow(it));
       } else {
-        title.textContent = 'Tambah Transaksi LPJ Baru';
+        document.getElementById('trx-modal-title').textContent = 'Tambah Transaksi LPJ Baru';
         document.getElementById('trx-id').value = '';
         document.getElementById('trx-no-urut').value = String(transactions.length + 1).padStart(3, '0');
         document.getElementById('trx-tgl-pesan').value = today;
         document.getElementById('trx-tgl-terima').value = today;
         document.getElementById('trx-tgl-kwitansi').value = today;
-        const defaultKomp = komponenList[0] || 'Pelaksanaan Administrasi Kegiatan Sekolah';
-        document.getElementById('trx-komponen').value = defaultKomp;
-        renderKomponenDropdown(defaultKomp);
-        document.getElementById('trx-sub-kegiatan').value = '';
-        renderSubKegiatanDropdown('');
-        document.getElementById('trx-uraian').value = '';
-        document.getElementById('trx-metode').value = 'Non-Tunai (CMS Bank Sulselbar)';
         document.getElementById('trx-bank').value = schoolData.bank || '';
-        document.getElementById('trx-redaksi-kwt').value = '';
-        document.getElementById('trx-toko').value = '';
-        document.getElementById('trx-pemilik').value = '';
-        document.getElementById('trx-jabatan-toko').value = 'Pemilik Toko';
-        document.getElementById('trx-alamat-toko').value = '';
-        document.getElementById('trx-telp-toko').value = '';
-        document.getElementById('trx-npwp-toko').value = '';
         document.getElementById('trx-pj-nama').value = schoolData.pjKegiatan || '';
         document.getElementById('trx-pj-pangkat').value = schoolData.pangkatKegiatan || '';
         document.getElementById('trx-pj-nip').value = schoolData.nipKegiatan || '';
-        document.getElementById('trx-diskon').value = 0;
-        document.getElementById('trx-ppn').value = 0;
-        document.getElementById('trx-pph').value = 0;
-        tempTrxFotoDataUrl = '';
 
-        const tbody = document.getElementById('trx-items-body');
-        tbody.innerHTML = '';
+        populateRekananDropdown('');
+        populateKomponenDropdown('');
+        populateSubKegiatanDropdown('');
         addItemRow({ nama: '', qty: 1, satuan: 'Unit', harga: 0 });
       }
 
       recalcFormTotal();
+      const modal = document.getElementById('trx-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1624,23 +1637,25 @@
     function addItemRow(item = { nama: '', qty: 1, satuan: 'Unit', harga: 0 }) {
       const tbody = document.getElementById('trx-items-body');
       const tr = document.createElement('tr');
-      tr.className = 'item-row';
+      tr.className = 'trx-item-row';
       tr.innerHTML = `
         <td class="border border-slate-300 p-1.5">
-          <input type="text" required value="${escapeHtml(item.nama || '')}" placeholder="Nama barang/jasa..." class="item-nama w-full border border-slate-200 rounded-lg px-2 py-1.5" />
+          <input type="text" required value="${escapeHtml(item.nama || '')}" placeholder="Nama barang/jasa..." class="item-nama w-full border border-slate-300 rounded-lg px-2 py-1.5" />
         </td>
         <td class="border border-slate-300 p-1.5">
-          <input type="number" min="1" required value="${Number(item.qty) || 1}" oninput="recalcFormTotal()" class="item-qty w-full border border-slate-200 rounded-lg px-2 py-1.5 text-center" />
+          <input type="number" min="1" required value="${Number(item.qty) || 1}" oninput="recalcFormTotal()" class="item-qty w-full border border-slate-300 rounded-lg px-2 py-1.5 text-center" />
         </td>
         <td class="border border-slate-300 p-1.5">
-          <input type="text" required value="${escapeHtml(item.satuan || 'Unit')}" class="item-satuan w-full border border-slate-200 rounded-lg px-2 py-1.5 text-center" />
+          <input type="text" required value="${escapeHtml(item.satuan || 'Unit')}" class="item-satuan w-full border border-slate-300 rounded-lg px-2 py-1.5 text-center" />
         </td>
         <td class="border border-slate-300 p-1.5">
-          <input type="number" min="0" required value="${Number(item.harga) || 0}" oninput="recalcFormTotal()" class="item-harga w-full border border-slate-200 rounded-lg px-2 py-1.5 text-right" />
+          <input type="number" min="0" required value="${Number(item.harga) || 0}" oninput="recalcFormTotal()" class="item-harga w-full border border-slate-300 rounded-lg px-2 py-1.5 text-right" />
         </td>
-        <td class="border border-slate-300 p-1.5 text-right font-bold text-slate-800 item-subtotal whitespace-nowrap">Rp 0</td>
+        <td class="border border-slate-300 p-1.5 text-right font-bold text-slate-800 item-subtotal whitespace-nowrap">
+          ${formatRupiah((Number(item.qty) || 0) * (Number(item.harga) || 0))}
+        </td>
         <td class="border border-slate-300 p-1.5 text-center">
-          <button type="button" onclick="removeItemRow(this)" class="text-rose-600 hover:text-rose-800 font-bold px-1.5 py-0.5 rounded">✕</button>
+          <button type="button" onclick="removeItemRow(this)" class="text-rose-600 hover:text-rose-800 font-extrabold px-1.5 py-1">✕</button>
         </td>
       `;
       tbody.appendChild(tr);
@@ -1648,8 +1663,8 @@
     }
 
     function removeItemRow(btn) {
-      const tbody = document.getElementById('trx-items-body');
-      if (tbody.querySelectorAll('.item-row').length <= 1) {
+      const rows = document.querySelectorAll('#trx-items-body .trx-item-row');
+      if (rows.length <= 1) {
         showToast('Minimal harus ada 1 baris barang/jasa.', 'error');
         return;
       }
@@ -1659,18 +1674,20 @@
 
     function recalcFormTotal() {
       let subtotal = 0;
-      document.querySelectorAll('#trx-items-body .item-row').forEach(tr => {
-        const qty = Number(tr.querySelector('.item-qty').value) || 0;
-        const harga = Number(tr.querySelector('.item-harga').value) || 0;
+      document.querySelectorAll('#trx-items-body .trx-item-row').forEach(tr => {
+        const qty = Number(tr.querySelector('.item-qty')?.value) || 0;
+        const harga = Number(tr.querySelector('.item-harga')?.value) || 0;
         const sub = qty * harga;
         subtotal += sub;
-        tr.querySelector('.item-subtotal').textContent = formatRupiah(sub);
+        const subEl = tr.querySelector('.item-subtotal');
+        if (subEl) subEl.textContent = formatRupiah(sub);
       });
-      const diskon = Number(document.getElementById('trx-diskon').value) || 0;
-      const ppn = Number(document.getElementById('trx-ppn').value) || 0;
-      const pph = Number(document.getElementById('trx-pph').value) || 0;
+      const diskon = Number(document.getElementById('trx-diskon')?.value) || 0;
+      const ppn = Number(document.getElementById('trx-ppn')?.value) || 0;
+      const pph = Number(document.getElementById('trx-pph')?.value) || 0;
       const total = subtotal - diskon + ppn + pph;
-      document.getElementById('trx-form-total').textContent = formatRupiah(total);
+      const totalEl = document.getElementById('trx-form-total');
+      if (totalEl) totalEl.textContent = formatRupiah(total);
     }
 
     function handleTrxFotoUpload(event) {
@@ -1678,23 +1695,8 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(ev) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const maxW = 720;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxW) {
-            h = Math.round((h * maxW) / w);
-            w = maxW;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          tempTrxFotoDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-          showToast('Foto dokumentasi siap disimpan.');
-        };
-        img.src = ev.target.result;
+        tempTrxFotoDataUrl = ev.target.result;
+        showToast('Foto dokumentasi siap disimpan bersama transaksi.');
       };
       reader.readAsDataURL(file);
     }
@@ -1702,18 +1704,22 @@
     function saveTransaction(event) {
       event.preventDefault();
       const items = [];
-      document.querySelectorAll('#trx-items-body .item-row').forEach(tr => {
-        items.push({
-          nama: tr.querySelector('.item-nama').value.trim(),
-          qty: Number(tr.querySelector('.item-qty').value) || 1,
-          satuan: tr.querySelector('.item-satuan').value.trim() || 'Unit',
-          harga: Number(tr.querySelector('.item-harga').value) || 0
-        });
+      document.querySelectorAll('#trx-items-body .trx-item-row').forEach(tr => {
+        const nama = tr.querySelector('.item-nama').value.trim();
+        const qty = Number(tr.querySelector('.item-qty').value) || 0;
+        const satuan = tr.querySelector('.item-satuan').value.trim() || 'Unit';
+        const harga = Number(tr.querySelector('.item-harga').value) || 0;
+        if (nama) items.push({ nama, qty, satuan, harga });
       });
 
-      const existingId = document.getElementById('trx-id').value;
+      if (items.length === 0) {
+        showToast('Tambahkan minimal 1 item barang/jasa.', 'error');
+        return;
+      }
+
+      const idVal = document.getElementById('trx-id').value;
       const payload = {
-        id: existingId || ('TRX-' + Date.now()),
+        id: idVal || ('TRX-' + Date.now()),
         noUrut: document.getElementById('trx-no-urut').value.trim(),
         tglPesan: document.getElementById('trx-tgl-pesan').value,
         tglTerima: document.getElementById('trx-tgl-terima').value,
@@ -1730,9 +1736,9 @@
         alamatToko: document.getElementById('trx-alamat-toko').value.trim(),
         telpToko: document.getElementById('trx-telp-toko').value.trim(),
         npwp: document.getElementById('trx-npwp-toko').value.trim(),
-        pjNama: document.getElementById('trx-pj-nama').value.trim() || schoolData.pjKegiatan,
-        pjPangkat: document.getElementById('trx-pj-pangkat').value.trim() || schoolData.pangkatKegiatan,
-        pjNip: document.getElementById('trx-pj-nip').value.trim() || schoolData.nipKegiatan,
+        pjNama: document.getElementById('trx-pj-nama').value.trim(),
+        pjPangkat: document.getElementById('trx-pj-pangkat').value.trim(),
+        pjNip: document.getElementById('trx-pj-nip').value.trim(),
         diskon: Number(document.getElementById('trx-diskon').value) || 0,
         ppn: Number(document.getElementById('trx-ppn').value) || 0,
         pph: Number(document.getElementById('trx-pph').value) || 0,
@@ -1740,12 +1746,12 @@
         items
       };
 
-      if (existingId) {
-        transactions = transactions.map(t => (t.id === existingId ? payload : t));
+      if (idVal) {
+        transactions = transactions.map(t => t.id === idVal ? payload : t);
         showToast('Perubahan transaksi LPJ berhasil disimpan!');
       } else {
         transactions.unshift(payload);
-        showToast('Transaksi LPJ baru berhasil disimpan!');
+        showToast('Transaksi LPJ baru berhasil ditambahkan!');
       }
 
       saveToStorage(STORAGE_TRX, transactions);
@@ -1754,24 +1760,24 @@
       renderLaporan();
     }
 
-    function deleteTransaction(id) {
-      transactions = transactions.filter(t => t.id !== id);
+    function deleteTransaction(trxId) {
+      transactions = transactions.filter(t => t.id !== trxId);
       saveToStorage(STORAGE_TRX, transactions);
       renderDashboard();
       renderLaporan();
-      showToast('Transaksi berhasil dihapus.');
+      showToast('Transaksi LPJ berhasil dihapus.');
     }
 
     // ==========================================
-    // 6. PEMBANGUN 7 DOKUMEN CETAK SESUAI FORMAT PDF
+    // 6. PEMBUAT 7 DOKUMEN CETAK SESUAI FORMAT PDF
     // ==========================================
     const DOC_TABS = [
-      { id: 'SEMUA', label: '★ Semua Paket (Lengkap)' },
+      { id: 'SEMUA', label: '★ Semua Paket (7 Dok)' },
       { id: 'kwt', label: '1. Kwitansi' },
       { id: 'np', label: '2. Nota Pesanan' },
-      { id: 'faktur', label: '3. Faktur Barang' },
+      { id: 'faktur', label: '3. Faktur' },
       { id: 'bap', label: '4. BA Pemeriksaan (L1 & L2)' },
-      { id: 'dsb', label: '5. BA Pendistribusian' },
+      { id: 'dsb', label: '5. BA Distribusi' },
       { id: 'bast', label: '6. BAST (L1 & L2)' },
       { id: 'dok', label: '7. Dokumentasi' }
     ];
@@ -1779,16 +1785,10 @@
     function buildKopSurat() {
       const logoHtml = schoolData.logoDataUrl
         ? `<img src="${schoolData.logoDataUrl}" alt="Logo" style="width:62px;height:76px;object-fit:contain;" />`
-        : `<svg viewBox="0 0 100 115" style="width:62px;height:76px;">
-            <polygon points="50,3 95,22 82,95 50,112 18,95 5,22" fill="#facc15" stroke="#1e293b" stroke-width="3" />
-            <polygon points="50,10 88,26 77,89 50,104 23,89 12,26" fill="#1d4ed8" />
-            <circle cx="50" cy="48" r="18" fill="#ffffff" />
-            <path d="M50,34 L54,44 L65,44 L56,50 L59,60 L50,54 L41,60 L44,50 L35,44 L46,44 Z" fill="#dc2626" />
-            <rect x="28" y="75" width="44" height="10" rx="2" fill="#facc15" />
-          </svg>`;
+        : getDefaultLogoSVG('width:68px;height:68px;');
 
       return `
-        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:4px double #000;padding-bottom:8px;margin-bottom:12px;">
+        <div style="border-bottom:4px double #000;padding-bottom:8px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
           <div style="width:72px;display:flex;justify-content:center;flex-shrink:0;">${logoHtml}</div>
           <div style="text-align:center;flex:1;line-height:1.25;">
             <div style="font-size:12pt;font-weight:bold;text-transform:uppercase;">${escapeHtml(schoolData.kop1)}</div>
@@ -1810,7 +1810,7 @@
       const noNP = getNomorSurat(trx.noUrut, 'np');
       const redaksi = trx.redaksiKwitansi && trx.redaksiKwitansi.trim()
         ? escapeHtml(trx.redaksiKwitansi)
-        : `${escapeHtml(trx.uraian)}, yang dibebankan pada sub kegiatan ${escapeHtml(trx.subKegiatan)}, berdasarkan nota pesanan nomor ${escapeHtml(noNP)} Tanggal ${escapeHtml(tglPesan.lengkap)}, Dengan pemindah bukuan ke bank ${escapeHtml(trx.bank || schoolData.bank)}, Bukti dan keterangan lainnya terlampir.`;
+        : `Belanja <b>${escapeHtml(trx.uraian)}</b>, yang dibebankan pada sub kegiatan <b>${escapeHtml(trx.subKegiatan)}</b>, berdasarkan nota pesanan nomor <b>${escapeHtml(noNP)}</b> Tanggal <b>${escapeHtml(tglPesan.lengkap)}</b>, dengan pemindahbukuan ke bank <b>${escapeHtml(trx.bank || schoolData.bank || '-')}</b>, bukti dan keterangan lainnya terlampir.`;
 
       return `
         <div class="doc-sheet page-break">
@@ -3060,6 +3060,7 @@
       reader.onload = function(ev) {
         schoolData.logoDataUrl = ev.target.result;
         saveToStorage(STORAGE_SCHOOL, schoolData);
+        updateHeaderSchool();
         showToast('Logo KOP Surat berhasil diunggah!');
       };
       reader.readAsDataURL(file);
@@ -3068,6 +3069,7 @@
     function removeLogo() {
       schoolData.logoDataUrl = '';
       saveToStorage(STORAGE_SCHOOL, schoolData);
+      updateHeaderSchool();
       showToast('Logo KOP dikembalikan ke default.');
     }
 
